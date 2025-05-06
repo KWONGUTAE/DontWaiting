@@ -1,14 +1,47 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { Text } from 'react-native';
-import { RootStackParamList } from '../../navigations/types';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { Text, View } from 'react-native';
+//import { RootStackParamList } from '../../navigations/types';
+import { /*RouteProp*/ useNavigation /*useRoute*/ } from '@react-navigation/native';
+import { MainButton } from '../../components/Buttons/MainButton';
+import { RootStackNavigationProp } from '../../navigations/NavigationProps';
+import { TopButtons } from '../../components/Buttons/TopButtons';
+import { IntroStyles } from '../../../Styles/IntroStyle';
 
-type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
+//type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
 
 function IntroScreen1() {
-    const {params} = useRoute<IntroScreenRouteProp>();
+    //const {params} = useRoute<IntroScreenRouteProp>();
+    const navigation = useNavigation<RootStackNavigationProp>();
+    const onPressNext = () => {
+      navigation.navigate('Intro2');
+    };
+    const onPressSign = () => {
+      navigation.navigate('SignTab', {screen: 'SignIn'});
+    };
+
   return (
-    <Text>{params}</Text>
+    <>
+      <TopButtons
+        back={false}
+        right={true}
+        rightButtonText="건너뛰기"
+        onPress={{
+          right: onPressSign,
+        }}
+      />
+      <View style={IntroStyles.block}>
+        <View style={IntroStyles.textView}>
+          <Text style={IntroStyles.text}>Intro1</Text>
+        </View>
+        <MainButton
+          title="다음"
+          style={{
+            marginBottom: 35,
+          }}
+          onPress={onPressNext} />
+      </View>
+    </>
   );
 }
 

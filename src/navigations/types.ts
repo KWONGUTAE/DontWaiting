@@ -11,6 +11,7 @@ export type RootStackParamList = {
     MainTab: MainTabNavigationScreenParams;
     SignTab: SignTabNavigationScreenParams;
     FollowTab: FollowTabNavigationScreenParams;
+    MainIntro: undefined;
     Intro1: undefined;
     Intro2: undefined;
     Intro3: undefined;

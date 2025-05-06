@@ -24,21 +24,28 @@ import ReservationConfirmScreen from './Others/Reserve/ReservationConfirmScreen'
 import WriteReviewScreen from './Others/UsingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
 import PaymentConfirmationScreen from '../../PaymentConfirmationScreen';
+import { PrimaryColor } from '../../Styles/Colors/Primary';
+//import MainIntroScreen from './Intro/MainIntroScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function RootStack() {
   return (
-    <Stack.Navigator>
-
-    <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
-    <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-    <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
-
+    <Stack.Navigator
+      screenOptions={{
+        contentStyle: {
+          backgroundColor: PrimaryColor.WHITE,
+        },
+      }}
+    >
 
     <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
     <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
     <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
+
+    <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
+    <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
+    <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
 
     <Stack.Screen name="WishList" component={WishListScreen} options={{ headerShown: false }} />
     <Stack.Screen name="Alarm" component={AlarmScreen} options={{ headerShown: false }} />
