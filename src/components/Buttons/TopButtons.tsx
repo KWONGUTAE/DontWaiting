@@ -2,6 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { useNavigation } from '@react-navigation/native';
+import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 
 interface props {
     back?: boolean;
@@ -21,17 +23,25 @@ interface props {
 }
 
 export const TopButtons = ({back, right, title, rightButtonText, style, onPress }: props) => {
+    const navigation = useNavigation<RootStackNavigationProp>();
+    const onPressBack = () => {
+        navigation.goBack();
+    };
 return (
     <View style={styles.block}>
         <TouchableOpacity
             style={[
                 styles.backButton,
             ]}
-            onPress={onPress?.back}
+            onPress={onPressBack}
         >
             <Icon name="arrow-back-ios" size={24} color={back ? PrimaryColor.BLACK : PrimaryColor.WHITE} />
         </TouchableOpacity>
-        <Text>
+        <Text style={[
+            styles.title,
+            // eslint-disable-next-line react-native/no-inline-styles
+            (!right && { marginRight: 150 }),
+        ]}>
             {title}
         </Text>
             <TouchableOpacity
@@ -42,10 +52,10 @@ return (
             >
                 <Text
                     style={[
-                        styles.title,
+                        styles.rightButtonTitle,
                         right && {color: PrimaryColor.PRIMARY},
-                        style?.titleSize ? { fontSize: style.titleSize } : null,
-                        style?.titleColor ? { color: style.titleColor } : null,
+                        style?.rightButtonTextSize ? { fontSize: style.rightButtonTextSize } : null,
+                        style?.rightButtonTextColor ? { color: style.rightButtonTextColor } : null,
                     ]}
                 >
                     {rightButtonText}
@@ -59,18 +69,23 @@ const styles = StyleSheet.create({
     block: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        height: 50,
+        alignItems: 'center',
+        height: 65,
         paddingHorizontal: 16,
     },
     backButton: {
         justifyContent: 'center',
         alignItems: 'center',
     },
+    title: {
+        fontSize: 25,
+        fontWeight: 'bold',
+    },
     rightButton: {
         justifyContent: 'center',
         alignItems: 'center',
     },
-    title: {
+    rightButtonTitle: {
         fontSize: 18,
         fontWeight: '600',
         color: PrimaryColor.WHITE,

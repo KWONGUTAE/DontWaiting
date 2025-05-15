@@ -1,14 +1,21 @@
 import React from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Text } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SignTabParamList } from '../../navigations/types';
+import { SignUpInputs } from '../../components/Sign/SignUp/SignUpInputs';
+import { SignUpButtons } from '../../components/Sign/SignUp/SignUpButtons';
 
 type Props = NativeStackScreenProps<SignTabParamList, 'SignUp'>;
 
 function SignUpScreen({}: Props) {
   return (
-    <Text>{}</Text>
+        <ScrollView>
+          <SignUpInputs />
+          <SignUpButtons />
+        </ScrollView>
   );
 }
+
+
 
 export default SignUpScreen;

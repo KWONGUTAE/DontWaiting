@@ -11,14 +11,14 @@ import { IntroStyles } from '../../../Styles/IntroStyle';
 //type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
 
 function IntroScreen1() {
-    //const {params} = useRoute<IntroScreenRouteProp>();
-    const navigation = useNavigation<RootStackNavigationProp>();
-    const onPressNext = () => {
-      navigation.navigate('Intro2');
-    };
-    const onPressSign = () => {
-      navigation.navigate('SignTab', {screen: 'SignIn'});
-    };
+  //const {params} = useRoute<IntroScreenRouteProp>();
+  const navigation = useNavigation<RootStackNavigationProp>();
+  const onPressNext = () => {
+    navigation.navigate('Intro2');
+  };
+  const onPressSign = () => {
+    navigation.navigate('SignTab', {screen: 'SignIn'});
+  };
 
   return (
     <>

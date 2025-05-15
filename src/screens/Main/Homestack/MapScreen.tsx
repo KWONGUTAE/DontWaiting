@@ -7,7 +7,7 @@ type MapProps = NativeStackScreenProps<HomeStackParamList, 'Map'>;
 
 function MapScreen({}: MapProps) {
   return (
-    <Text>{}</Text>
+    <Text>mapfdsaffadfs</Text>
   );
 }
 

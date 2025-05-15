@@ -19,7 +19,7 @@ function IntroScreen2() {
           navigation.navigate('SignTab', {screen: 'SignIn'});
         };
   return (
-    <>
+    <View>
       <TopButtons
         back={true}
         right={true}
@@ -40,7 +40,7 @@ function IntroScreen2() {
           }}
           onPress={onPressNext} />
       </View>
-    </>
+    </View>
   );
 }
 

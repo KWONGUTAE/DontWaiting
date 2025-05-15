@@ -9,7 +9,7 @@ const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 function HomeStack() {
     return (
-        <Stack.Navigator>
+        <Stack.Navigator initialRouteName="Home">
             <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
             <Stack.Screen name="Map" component={MapScreen} options={{ headerShown: false }} />
             <Stack.Screen name="AllCategory" component={AllCategoryScreen} options={{ headerShown: false }} />

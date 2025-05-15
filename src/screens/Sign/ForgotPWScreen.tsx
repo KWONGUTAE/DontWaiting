@@ -1,13 +1,16 @@
 import React from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Text } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SignTabParamList } from '../../navigations/types';
+import { ForgotPW } from '../../components/Sign/Forgot/ForgotPW';
 
 type Props = NativeStackScreenProps<SignTabParamList, 'ForgotPW'>;
 
 function ForgotPWScreen({}: Props) {
   return (
-    <Text>{}</Text>
+    <ScrollView>
+      <ForgotPW />
+    </ScrollView>
   );
 }
 

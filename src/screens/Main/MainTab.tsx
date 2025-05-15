@@ -11,7 +11,11 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 
 function MainTab() {
     return (
-        <Tab.Navigator>
+        <Tab.Navigator
+            screenOptions={{
+                headerShown: false,
+            }}
+        >
             <Tab.Screen name="HomeStack" component={HomeStack} />
             <Tab.Screen name="MyProfileStack" component={MyProfileStack} />
             <Tab.Screen name="Posts" component={PostsScreen} />

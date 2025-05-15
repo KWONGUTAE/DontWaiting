@@ -1,0 +1,54 @@
+import { StyleSheet } from 'react-native';
+import { PrimaryColor } from './Colors/Primary';
+import { TextColor } from './Colors/Text';
+
+export const SignTabStyle = StyleSheet.create({
+  SignInblock: {
+    backgroundColor: PrimaryColor.WHITE,
+    marginHorizontal: 16,
+    borderRadius: 25,
+    alignItems: 'center',
+    marginBottom: 16,
+    paddingHorizontal: 16,
+  },
+  textInput: {
+    borderColor: TextColor.textInputBorderColor,
+  },
+  textButtonView: {
+    flexDirection: 'row',
+  },
+  MainButton: {
+    backgroundColor: PrimaryColor.PRIMARY,
+    marginBottom: 16,
+  },
+  forgotButtonView: {
+    flexDirection: 'row',
+  },
+  forgotButtons: {
+    marginTop: 8,
+    marginBottom: 16,
+  },
+  kakaoButton: {
+    marginTop: 16,
+    backgroundColor: '#FFE812',
+  },
+  naverButton: {
+    marginTop: 8,
+    backgroundColor: '#00B900',
+  },
+  appleButton: {
+    marginTop: 8,
+    backgroundColor: PrimaryColor.BLACK,
+  },
+  googleButton: {
+    marginTop: 8,
+    backgroundColor: PrimaryColor.WHITE,
+    borderWidth: 1,
+    borderColor: TextColor.textInputBorderColor,
+    marginBottom: 16,
+  },
+  navigateToSignTextButton: {
+    marginTop: 32,
+    marginBottom: 32,
+  },
+});
