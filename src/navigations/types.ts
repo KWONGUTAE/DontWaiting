@@ -59,7 +59,9 @@ export type FollowTabParamList = {
 };
 
 export type HomeStackParamList = {
-    Home: undefined;
+    Home: {
+        titles: string[],
+    };
     AllCategory: undefined;
     Map: undefined;
 };

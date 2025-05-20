@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
-import { IconButtonItem } from '../../RenderItem.tsx/IconButtonItem';
+import { IconButtonItem } from '../../RenderItem/IconButtonItem';
 import { HomeStyle } from '../../../../Styles/HomeStyle';
 import { iconNames, titles } from './ButtonsData';
 

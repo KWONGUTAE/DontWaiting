@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { TextButton } from '../../Buttons/TextButton';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { PostItem } from '../../RenderItem.tsx/PostItem/PostItem';
+import { PostItem } from '../../RenderItem/PostItem/PostItem';
 import { PrimaryColor } from '../../../../Styles/Colors/Primary';
 
 

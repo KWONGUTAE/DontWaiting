@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { PrimaryColor } from './Colors/Primary';
 import { TextColor } from './Colors/Text';
+import { AccentColor } from './Colors/Accent';
 
 export const SignTabStyle = StyleSheet.create({
   SignInblock: {
@@ -30,11 +31,11 @@ export const SignTabStyle = StyleSheet.create({
   },
   kakaoButton: {
     marginTop: 16,
-    backgroundColor: '#FFE812',
+    backgroundColor: AccentColor.kakao,
   },
   naverButton: {
     marginTop: 8,
-    backgroundColor: '#00B900',
+    backgroundColor: AccentColor.naver,
   },
   appleButton: {
     marginTop: 8,
