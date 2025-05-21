@@ -20,13 +20,42 @@ export function SignInInputs() {
   };
 
   const Login = () => {
-    navigation.navigate('MainTab',
-      { screen: 'HomeStack',
-        params: {
-          screen: 'Home',
-          //params: {},
-        },
-      });
+    fetch('http://localhost:8000/session/login/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        id: state.email,
+        pw: state.password,
+      })
+    }).then(
+      (value) => {
+        console.log(typeof value, value)
+        console.log('Status Code:', value.status)
+        console.log(value.json().then(
+          (value) => {
+            console.log(`Session: ${value.session_token} (${value.session_expire_at})`)
+            console.log(`Refresh: ${value.refresh_token} (${value.refresh_expire_at})`)
+            navigation.navigate('MainTab',
+              { screen: 'HomeStack',
+                params: {
+                  screen: 'Home',
+                  //params: {},
+                },
+              }
+            );
+          },
+          (reason) => {
+            console.log('Parsing failed. Reason:', reason)
+          }
+        ))
+      },
+      (reason) => {
+        console.log(typeof reason, reason, reason.message)
+        console.log(Object.getOwnPropertyNames(reason))
+      }
+    )
   };
 
   const navigateToForgotID = () => {
