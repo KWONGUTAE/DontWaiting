@@ -7,6 +7,8 @@ import { MainButton } from '../../components/Buttons/MainButton';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { TopButtons } from '../../components/Buttons/TopButtons';
 import { IntroStyles } from '../../../Styles/IntroStyle';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
 
 //type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
 
@@ -21,7 +23,7 @@ function IntroScreen1() {
   };
 
   return (
-    <>
+    <SafeAreaView style={SafeAreaViewStyles.container}>
       <TopButtons
         back={false}
         right={true}
@@ -41,7 +43,7 @@ function IntroScreen1() {
           }}
           onPress={onPressNext} />
       </View>
-    </>
+    </SafeAreaView>
   );
 }
 

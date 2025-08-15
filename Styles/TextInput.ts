@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { PrimaryColor } from './Colors/Primary';
+import { Gray } from './Colors/Primary';
 
 export const TextInputStyle = StyleSheet.create({
   TextInput: {
@@ -9,7 +9,9 @@ export const TextInputStyle = StyleSheet.create({
     width: '100%',
     paddingHorizontal: 15,
     fontSize: 17,
-    backgroundColor: PrimaryColor.GRAY,
+    backgroundColor: Gray.GRAY1,
+    borderWidth: 0.5,
+    borderColor: Gray.GRAY3,
   },
   TextInputLast: {
     height: 55,
@@ -18,7 +20,19 @@ export const TextInputStyle = StyleSheet.create({
     width: '100%',
     paddingHorizontal: 15,
     fontSize: 17,
-    borderColor: 'gray',
-    backgroundColor: PrimaryColor.GRAY,
+    backgroundColor: Gray.GRAY1,
+    borderWidth: 0.5,
+    borderColor: Gray.GRAY3,
+  },
+
+  FlexedTextInput: {
+    borderRadius: 15,
+    marginBottom: 8,
+    width: '100%',
+    padding: 15,
+    fontSize: 17,
+    borderWidth: 0.5,
+    borderColor: Gray.GRAY3,
+    backgroundColor: Gray.GRAY1,
   },
 });

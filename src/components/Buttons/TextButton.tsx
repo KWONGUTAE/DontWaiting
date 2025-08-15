@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import { PrimaryColor } from '../../../Styles/Colors/Primary';
+import { Gray } from '../../../Styles/Colors/Primary';
 import { FontWeight } from '../../../Styles/text';
 
 
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 16,
         fontWeight: '400',
-        color: PrimaryColor.DARKGRAY,
+        color: Gray.GRAY4,
     },
 });
 

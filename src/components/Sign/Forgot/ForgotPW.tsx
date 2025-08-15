@@ -4,7 +4,7 @@ import { TextInput, View } from 'react-native';
 import { PrimaryColor } from '../../../../Styles/Colors/Primary';
 import { MainButton } from '../../Buttons/MainButton';
 import { SignTabStyle } from '../../../../Styles/SignTabStyle';
-import { TitleSubtitleSection } from '../../sections/TitleSubtitleSection';
+import { TitleSubtitleSection } from '../../Sections/TitleSubtitleSection';
 import { TextInputStyle } from '../../../../Styles/TextInput';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 

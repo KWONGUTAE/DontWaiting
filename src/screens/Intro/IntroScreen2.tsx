@@ -6,6 +6,8 @@ import { TopButtons } from '../../components/Buttons/TopButtons';
 import { MainButton } from '../../components/Buttons/MainButton';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { IntroStyles } from '../../../Styles/IntroStyle';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
 
 function IntroScreen2() {
         const navigation = useNavigation<RootStackNavigationProp>();
@@ -19,7 +21,7 @@ function IntroScreen2() {
           navigation.navigate('SignTab', {screen: 'SignIn'});
         };
   return (
-    <View>
+    <SafeAreaView style={SafeAreaViewStyles.container}>
       <TopButtons
         back={true}
         right={true}
@@ -40,7 +42,7 @@ function IntroScreen2() {
           }}
           onPress={onPressNext} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

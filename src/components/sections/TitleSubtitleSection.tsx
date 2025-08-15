@@ -1,20 +1,19 @@
-import React from 'react';
+import React, { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
 
-interface titlesProps {
+type titlesProps = PropsWithChildren<{
   title?: string;
-  subTitle?: string;
-}
+}>;
 
-export function TitleSubtitleSection({title, subTitle}: titlesProps) {
+export function TitleSubtitleSection({children, title}: titlesProps) {
   return (
     <View style={styles.block}>
       <Text style={styles.title}>
         {title}
       </Text>
       <Text style={styles.subTitle}>
-        {subTitle}
+        {children}
       </Text>
     </View>
   );

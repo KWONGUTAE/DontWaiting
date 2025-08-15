@@ -14,6 +14,7 @@ export function MyFollowingPostsList() {
     // 서버로부터 post 정보 가져오는 함수
     // 가져와서 post 배열에 저장까지 해야 함.
     // 이때 post의 prop구조를 참고해야 함.
+    // 이때 팔로잉만 가져와야 함.
   };
 
   return (
@@ -22,7 +23,7 @@ export function MyFollowingPostsList() {
         <Text style={{fontSize: 18, fontWeight: 'bold'}}>나의 팔로잉 게시물</Text>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <TextButton title="더보기"/>
-          <MaterialIcons name="chevron-right" size={24} color={PrimaryColor.DARKGRAY} />
+          <MaterialIcons name="chevron-right" size={24} color={PrimaryColor.BLACK} />
         </View>
       </View>
       <FlatList

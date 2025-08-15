@@ -11,7 +11,6 @@ export function SignUpInputs() {
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
   const [openExtraTextInput, setOpenExtraTextInput] = useState(false);
 
-  //const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
   const passwordConfirmRef = useRef<TextInput>(null);
   const lastNameRef = useRef<TextInput>(null);
@@ -41,6 +40,7 @@ export function SignUpInputs() {
 
   const SignUp = () => {
     // 회원가입
+    
   };
 
   return (
@@ -60,6 +60,7 @@ export function SignUpInputs() {
               onChangeText={(text) => dispatch({ type: 'SET_PASSWORD', payload: text })}
               placeholder="비밀번호"
               onSubmitEditing={focusPWConfirmInput}
+              secureTextEntry={true}
             />
             <TextInput
               ref={passwordConfirmRef}
@@ -68,6 +69,7 @@ export function SignUpInputs() {
               onChangeText={(text) => dispatch({ type: 'SET_PASSWORD_CONFIRM', payload: text })}
               placeholder="비밀번호 확인"
               onSubmitEditing={focusLastNameInput}
+              secureTextEntry={true}
             />
             {openExtraTextInput &&
               <>

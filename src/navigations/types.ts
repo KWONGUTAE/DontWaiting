@@ -1,3 +1,4 @@
+import { orderedMenuItem } from '../type/PostType';
 import {
     FollowTabNavigationScreenParams,
     HomeStackNavigationScreenParams,
@@ -18,7 +19,9 @@ export type RootStackParamList = {
     WishList: undefined;
     Alarm: undefined;
     Profile: undefined;
-    Post: undefined;
+    Post: {
+        postId: string;
+    };
     Search: undefined;
     SelectScheduleInSearch: undefined;
     Stores: undefined;
@@ -38,7 +41,13 @@ export type MainTabParamList = {
     HomeStack: HomeStackNavigationScreenParams;
     MyProfileStack: MyProfileStackNavigationScreenParams;
     Posts: undefined;
-    WritePost: undefined;
+    WritePost: {
+        shopName: string;
+        shopImages: string[];
+        rating: number;
+        orderedMenus: orderedMenuItem[];
+        review: boolean;
+    };
     MyUsingDetail: undefined;
 };
 
@@ -60,7 +69,7 @@ export type FollowTabParamList = {
 
 export type HomeStackParamList = {
     Home: {
-        titles: string[],
+        titles?: string[],
     };
     AllCategory: undefined;
     Map: undefined;
@@ -72,6 +81,7 @@ export type MyProfileStackParamList = {
     MakeShopIntro: undefined;
     IdentifyBusiness: undefined;
     InputInformationOfShop: undefined;
+    InputMenu: undefined;
 };
 
 export type optionStackParamList = {

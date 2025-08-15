@@ -23,7 +23,7 @@ import CartAndPaymentScreen from './Others/Reserve/CartAndPaymentScreen';
 import ReservationConfirmScreen from './Others/Reserve/ReservationConfirmScreen';
 import WriteReviewScreen from './Others/UsingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
-import PaymentConfirmationScreen from '../../PaymentConfirmationScreen';
+import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { PrimaryColor } from '../../Styles/Colors/Primary';
 //import MainIntroScreen from './Intro/MainIntroScreen';
 

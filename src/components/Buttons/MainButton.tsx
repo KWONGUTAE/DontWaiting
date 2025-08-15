@@ -8,11 +8,11 @@ import { FontWeight } from '../../../Styles/text';
 interface props {
     title?: string;
     style?: {
-        backgroundColor?: string;
-        marginBottom?: number;
-        marginTop?: number;
-        borderWidth?: number;
-        borderColor?: string;
+      backgroundColor?: string;
+      marginBottom?: number;
+      marginTop?: number;
+      borderWidth?: number;
+      borderColor?: string;
     };
     textStyle?: {
       titleSize?: number;
@@ -31,12 +31,12 @@ export const MainButton = ({ title, style, textStyle, icon, onPress }: props) =>
   return (
     <TouchableOpacity
       style={[
-          styles.block,
-          style?.borderColor ? { borderColor: style.borderColor } : null,
-          style?.borderWidth ? { borderWidth: style.borderWidth } : null,
-          style?.backgroundColor ? { backgroundColor: style.backgroundColor } : null,
-          style?.marginTop ? { marginTop: style.marginTop } : null,
-          style?.marginBottom ? { marginBottom: style.marginBottom } : null,
+        styles.block,
+        style?.borderColor ? { borderColor: style.borderColor } : null,
+        style?.borderWidth ? { borderWidth: style.borderWidth } : null,
+        style?.backgroundColor ? { backgroundColor: style.backgroundColor } : null,
+        style?.marginTop ? { marginTop: style.marginTop } : null,
+        style?.marginBottom ? { marginBottom: style.marginBottom } : null,
       ]}
       onPress={onPress}
     >
@@ -58,20 +58,20 @@ export const MainButton = ({ title, style, textStyle, icon, onPress }: props) =>
 };
 
 const styles = StyleSheet.create({
-    block: {
-        height: 55,
-        width: '100%',
-        borderRadius: 20,
-        backgroundColor: PrimaryColor.PRIMARY,
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'row',
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: PrimaryColor.WHITE,
-    },
+  block: {
+    height: 55,
+    width: '100%',
+    borderRadius: 20,
+    backgroundColor: PrimaryColor.PRIMARY,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: PrimaryColor.WHITE,
+  },
 });
 
 

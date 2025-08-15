@@ -9,74 +9,82 @@ import ForgotPWScreen from './ForgotPWScreen';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { StyleSheet, View } from 'react-native';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Tab = createBottomTabNavigator<SignTabParamList>();
 
 function SignTab() {
+  const insets = useSafeAreaInsets();
+
   return (
-    <Tab.Navigator
-      screenOptions={{
-        headerShown: false,
-        tabBarStyle: {
-          borderTopWidth: 0,
-          borderRadius: 25,
-          position: 'absolute',
-        },
-        tabBarActiveTintColor: PrimaryColor.PRIMARY,
-      }}
-    >
-        <Tab.Screen
-          name="SignIn"
-          component={SignInScreen}
-          options={{
-            tabBarLabel: '로그인',
-            tabBarIcon: ({ color, size }) => (
-              <View style={styles.tabBarIconView}>
-                <MaterialIcons name="check" size={12} color={color} style={styles.iconMerge}/>
-                <MaterialIcons name="person" size={size} color={color} />
-              </View>
-            ),
-          }}
+    <>
+      <View style={{ height: insets.top, backgroundColor: PrimaryColor.LIGHTGRAY }} />
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarStyle: {
+            borderTopWidth: 0,
+            borderTopRightRadius: 25,
+            borderTopLeftRadius: 25,
+            position: 'absolute',
+          },
+          tabBarActiveTintColor: PrimaryColor.PRIMARY,
+        }}
+      >
+          <Tab.Screen
+            name="SignIn"
+            component={SignInScreen}
+            options={{
+              tabBarLabel: '로그인',
+              tabBarIcon: ({ color, size }) => (
+                <View style={styles.tabBarIconView}>
+                  <MaterialIcons name="check" size={12} color={color} style={styles.iconMerge}/>
+                  <MaterialIcons name="person" size={size} color={color} />
+                </View>
+              ),
+            }}
+            />
+          <Tab.Screen
+            name="SignUp"
+            component={SignUpScreen}
+            options={{
+              tabBarLabel: '회원가입',
+              tabBarIcon: ({ color, size }) => (
+                <View style={styles.tabBarIconView}>
+                  <MaterialIcons name="add" size={12} color={color} style={styles.iconMerge}/>
+                  <MaterialIcons name="person" size={size} color={color} />
+                </View>
+              ),
+            }}/>
+          <Tab.Screen
+            name="ForgotID"
+            component={ForgotIDScreen}
+            options={{
+              tabBarLabel: '아이디 찾기',
+              tabBarIcon: ({ color, size }) => (
+                <View style={styles.tabBarIconView}>
+                  <MaterialIcons name="person" size={size} color={color} style={styles.iconMerge}/>
+                  <MaterialIcons name="search" size={12} color={color}/>
+                </View>
+              ),
+            }}
           />
-        <Tab.Screen
-          name="SignUp"
-          component={SignUpScreen}
-          options={{
-            tabBarLabel: '회원가입',
-            tabBarIcon: ({ color, size }) => (
-              <View style={styles.tabBarIconView}>
-                <MaterialIcons name="add" size={12} color={color} style={styles.iconMerge}/>
-                <MaterialIcons name="person" size={size} color={color} />
-              </View>
-            ),
-          }}/>
-        <Tab.Screen
-          name="ForgotID"
-          component={ForgotIDScreen}
-          options={{
-            tabBarLabel: '아이디 찾기',
-            tabBarIcon: ({ color, size }) => (
-              <View style={styles.tabBarIconView}>
-                <MaterialIcons name="person" size={size} color={color} style={styles.iconMerge}/>
-                <MaterialIcons name="search" size={12} color={color}/>
-              </View>
-            ),
-          }}
-        />
-        <Tab.Screen
-          name="ForgotPW"
-          component={ForgotPWScreen}
-          options={{
-            tabBarLabel: '비밀번호 찾기',
-            tabBarIcon: ({ color, size }) => (
-              <View style={styles.tabBarIconView}>
-                <MaterialIcons name="person" size={size} color={color} style={styles.iconMerge}/>
-                <MaterialIcons name="link" size={12} color={color}/>
-              </View>
-            ),
-          }}
-        />
-    </Tab.Navigator>
+          <Tab.Screen
+            name="ForgotPW"
+            component={ForgotPWScreen}
+            options={{
+              tabBarLabel: '비밀번호 찾기',
+              tabBarIcon: ({ color, size }) => (
+                <View style={styles.tabBarIconView}>
+                  <MaterialIcons name="person" size={size} color={color} style={styles.iconMerge}/>
+                  <MaterialIcons name="link" size={12} color={color}/>
+                </View>
+              ),
+            }}
+          />
+      </Tab.Navigator>
+      <View style={{ height: insets.bottom, backgroundColor: PrimaryColor.WHITE}} />
+    </>
   );
 }
 

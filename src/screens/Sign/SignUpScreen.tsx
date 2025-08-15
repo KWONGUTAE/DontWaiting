@@ -9,10 +9,10 @@ type Props = NativeStackScreenProps<SignTabParamList, 'SignUp'>;
 
 function SignUpScreen({}: Props) {
   return (
-        <ScrollView>
-          <SignUpInputs />
-          <SignUpButtons />
-        </ScrollView>
+    <ScrollView>
+      <SignUpInputs />
+      <SignUpButtons />
+    </ScrollView>
   );
 }
 

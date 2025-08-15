@@ -72,13 +72,14 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         height: 65,
         paddingHorizontal: 16,
+        backgroundColor: PrimaryColor.WHITE,
     },
     backButton: {
         justifyContent: 'center',
         alignItems: 'center',
     },
     title: {
-        fontSize: 25,
+        fontSize: 18,
         fontWeight: 'bold',
     },
     rightButton: {

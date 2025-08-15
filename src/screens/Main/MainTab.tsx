@@ -7,21 +7,24 @@ import MyUsingDetailScreen from './MyUsingDetailScreen';
 import MyProfileStack from './MyProfileStack/MyProfileStack';
 import HomeStack from './Homestack/HomeStack';
 
+
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 function MainTab() {
+
     return (
+    <>
         <Tab.Navigator
             screenOptions={{
                 headerShown: false,
-            }}
-        >
+        }}>
             <Tab.Screen name="HomeStack" component={HomeStack} />
-            <Tab.Screen name="MyProfileStack" component={MyProfileStack} />
             <Tab.Screen name="Posts" component={PostsScreen} />
             <Tab.Screen name="WritePost" component={WritePostScreen} />
             <Tab.Screen name="MyUsingDetail" component={MyUsingDetailScreen} />
+            <Tab.Screen name="MyProfileStack" component={MyProfileStack} />
         </Tab.Navigator>
+    </>
     );
 }
 
