@@ -279,7 +279,6 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
                 여기에 어떤 카테고리를 선택했는지 알려주는 코드 작성해야 함.
               }
              */}
-
           </View>
 
 
@@ -503,7 +502,6 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
             onChangeText={(text) => dispatch({ type: 'SET_HOMEPAGE', payload: text })}
           />
 
-          {/* 음식의 카테고리를 선택할 수 있는 버튼 클릭 후 스크롤 해서 선택할 수 있는 그걸로 가자. */}
         </View>
       </ScrollView>
     </>

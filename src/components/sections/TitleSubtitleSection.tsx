@@ -1,9 +1,10 @@
 import React, { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { PrimaryColor } from '../../../Styles/Colors/Primary';
+import { Gray } from '../../../Styles/Colors/Primary';
 
 type titlesProps = PropsWithChildren<{
   title?: string;
+  subTitle?: string;
 }>;
 
 export function TitleSubtitleSection({children, title}: titlesProps) {
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'bold',
     marginBottom: 8,
-    color: PrimaryColor.DARKGRAY,
+    color: Gray.GRAY4,
   },
 });
 

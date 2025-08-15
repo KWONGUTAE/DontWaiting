@@ -7,6 +7,7 @@ import { SignTabStyle } from '../../../../Styles/SignTabStyle';
 import { TitleSubtitleSection } from '../../Sections/TitleSubtitleSection';
 import { TextInputStyle } from '../../../../Styles/TextInput';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
+import { Text } from 'react-native-gesture-handler';
 
 export function ForgotPW() {
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
@@ -22,8 +23,9 @@ export function ForgotPW() {
         </View>
         <TitleSubtitleSection
           title="비밀번호를 잊으셨나요?"
-          subTitle="계정 이메일 주소"
-        />
+        >
+          <Text>계정 이메일 주소</Text>
+        </TitleSubtitleSection>
         <TextInput
           style={[TextInputStyle.TextInputLast, {marginBottom: 16 + 110 + 150}]}
           value={state.email}

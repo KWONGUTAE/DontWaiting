@@ -8,7 +8,7 @@ import { StoresList } from '../../../components/HomeStack/recomendStores/StoresL
 import { MyFollowingPostsList } from '../../../components/HomeStack/MyFollowingPosts/MyFollowingPostsList';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Gray } from '../../../../Styles/Colors/Primary';
-import { HomeAd } from '../../../components/Ad/HomeAd';
+import { HomeAd } from '../../../components/ad/HomeAd';
 
 type HomeProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 

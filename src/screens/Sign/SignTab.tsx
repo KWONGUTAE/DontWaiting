@@ -8,7 +8,7 @@ import ForgotIDScreen from './ForgotIDScreen';
 import ForgotPWScreen from './ForgotPWScreen';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { StyleSheet, View } from 'react-native';
-import { PrimaryColor } from '../../../Styles/Colors/Primary';
+import { Gray, PrimaryColor } from '../../../Styles/Colors/Primary';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Tab = createBottomTabNavigator<SignTabParamList>();
@@ -18,7 +18,7 @@ function SignTab() {
 
   return (
     <>
-      <View style={{ height: insets.top, backgroundColor: PrimaryColor.LIGHTGRAY }} />
+      <View style={{ height: insets.top, backgroundColor: Gray.GRAY2 }} />
       <Tab.Navigator
         screenOptions={{
           headerShown: false,
@@ -29,8 +29,7 @@ function SignTab() {
             position: 'absolute',
           },
           tabBarActiveTintColor: PrimaryColor.PRIMARY,
-        }}
-      >
+        }}>
           <Tab.Screen
             name="SignIn"
             component={SignInScreen}
@@ -83,7 +82,6 @@ function SignTab() {
             }}
           />
       </Tab.Navigator>
-      <View style={{ height: insets.bottom, backgroundColor: PrimaryColor.WHITE}} />
     </>
   );
 }
