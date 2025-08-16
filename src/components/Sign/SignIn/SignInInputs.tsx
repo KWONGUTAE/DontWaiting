@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useReducer, useRef } from 'react';
-import { TextInput, View } from 'react-native';
+import { TextInput, View, Alert } from 'react-native';
 import { PrimaryColor } from '../../../../Styles/Colors/Primary';
 import { MainButton } from '../../Buttons/MainButton';
 import { TextButton } from '../../Buttons/TextButton';
@@ -9,6 +9,7 @@ import { TextInputStyle } from '../../../../Styles/TextInput';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
+import { doRequest } from '../../../hooks/network/serverApi';
 
 export function SignInInputs() {
   const navigation = useNavigation<RootStackNavigationProp>();
@@ -19,16 +20,23 @@ export function SignInInputs() {
     passwordRef.current?.focus();
   };
 
-  const Login = () => {
-    navigation.navigate('MainTab',
-      { screen: 'HomeStack',
+  const doLogin = () => {
+    const onLoginSuccess = (credentials: object) => {
+      console.log(credentials.session_token, credentials.refresh_token);
+      navigation.navigate('MainTab', {
+        screen: 'HomeStack',
         params: {
           screen: 'Home',
-          params: {
-          },
-        },
+          params: {},
+        }
       });
+    }
 
+    console.log(state.email, state.password);
+    doRequest('POST', '/session/login/', {
+      'id': state.email,
+      'pw': state.password
+    }, onLoginSuccess, () => {Alert.alert("로그인 실패")});
   };
 
   const navigateToForgotID = () => {
@@ -62,7 +70,7 @@ export function SignInInputs() {
           textStyle={{
             titleColor: PrimaryColor.WHITE,
           }}
-          onPress={Login}
+          onPress={doLogin}
         />
         <View style={SignTabStyle.forgotButtonView}>
           <TextButton
