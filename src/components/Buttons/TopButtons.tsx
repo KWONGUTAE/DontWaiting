@@ -2,8 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
-import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 
 interface props {
     back?: boolean;
@@ -23,17 +21,13 @@ interface props {
 }
 
 export const TopButtons = ({back, right, title, rightButtonText, style, onPress }: props) => {
-    const navigation = useNavigation<RootStackNavigationProp>();
-    const onPressBack = () => {
-        navigation.goBack();
-    };
 return (
     <View style={styles.block}>
         <TouchableOpacity
             style={[
                 styles.backButton,
             ]}
-            onPress={onPressBack}
+            onPress={onPress?.back}
         >
             <Icon name="arrow-back-ios" size={24} color={back ? PrimaryColor.BLACK : PrimaryColor.WHITE} />
         </TouchableOpacity>

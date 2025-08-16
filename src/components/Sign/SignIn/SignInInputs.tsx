@@ -10,7 +10,7 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { CredentialType } from '../../../type/CredentialType';
-import { saveCredential, loadCredential } from '../../../storages/auth';
+import { saveCredential } from '../../../storages/auth';
 import { doRequest } from '../../../hooks/network/serverApi';
 
 export function SignInInputs() {
@@ -31,18 +31,17 @@ export function SignInInputs() {
         params: {
           screen: 'Home',
           params: {},
-        }
+        },
       });
-    }
+    };
 
     const onLoginFail = (result: object) => {
-      Alert.alert("로그인 실패")
-    }
+      Alert.alert('로그인 실패');
+    };
 
-    console.log(state.email, state.password);
     doRequest('POST', '/session/login/', {
       'id': state.email,
-      'pw': state.password
+      'pw': state.password,
     }, onLoginSuccess, onLoginFail);
   };
 

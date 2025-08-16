@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
-import { markIntroPassed } from '../../storages/auth/asyncStorage';
+import { markIntroPassed } from '../../storages/asyncStorage';
 
 
 function IntroScreen3() {
