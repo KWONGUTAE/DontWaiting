@@ -81,7 +81,9 @@ export type MyProfileStackParamList = {
     MakeShopIntro: undefined;
     IdentifyBusiness: undefined;
     InputInformationOfShop: undefined;
-    InputMenu: undefined;
+    InputMenu: {
+        state: {},
+    };
 };
 
 export type optionStackParamList = {

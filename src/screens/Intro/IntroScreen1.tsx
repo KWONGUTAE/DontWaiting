@@ -9,6 +9,7 @@ import { TopButtons } from '../../components/Buttons/TopButtons';
 import { IntroStyles } from '../../../Styles/IntroStyle';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
+import { markIntroPassed } from '../../storages/auth/asyncStorage';
 
 //type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
 
@@ -29,7 +30,7 @@ function IntroScreen1() {
         right={true}
         rightButtonText="건너뛰기"
         onPress={{
-          right: onPressSign,
+          right: [onPressSign, markIntroPassed],
         }}
       />
       <View style={IntroStyles.block}>

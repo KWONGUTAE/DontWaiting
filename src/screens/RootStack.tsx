@@ -25,6 +25,7 @@ import WriteReviewScreen from './Others/UsingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
 import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { PrimaryColor } from '../../Styles/Colors/Primary';
+import { isIntroPassed } from '../storages/auth/asyncStorage';
 //import MainIntroScreen from './Intro/MainIntroScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -39,35 +40,52 @@ function RootStack() {
       }}
     >
 
-    <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
-    <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
-    <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
+    {!isIntroPassed() &&
+    <>
+      <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
+      <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
+      <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
+    </>}
 
-    <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
-    <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-    <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
+    {
+      <>
+        
+        <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
 
-    <Stack.Screen name="WishList" component={WishListScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="Alarm" component={AlarmScreen} options={{ headerShown: false }} />
 
-    <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="Post" component={PostScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
+        <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
 
-    <Stack.Screen name="Search" component={SearchScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="SelectScheduleInSearch" component={SelectScheduleInSearchScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="Stores" component={StoresScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="Store" component={StoreScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="WishList" component={WishListScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Alarm" component={AlarmScreen} options={{ headerShown: false }} />
 
-    <Stack.Screen name="SelectScheduleInReservation" component={SelectScheduleInReservationScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="SelectMenu" component={SelectMenuScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="SelectMenuDetail" component={SelectMenuDetailScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="SelectTableOrTime" component={SelectTableOrTimeScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="CartAndPayment" component={CartAndPaymentScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="PaymentConfirmation" component={PaymentConfirmationScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="ReservationConfirm" component={ReservationConfirmScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Post" component={PostScreen} options={{ headerShown: false }} />
 
-    <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
-    <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Search" component={SearchScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SelectScheduleInSearch" component={SelectScheduleInSearchScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Stores" component={StoresScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Store" component={StoreScreen} options={{ headerShown: false }} />
+
+        <Stack.Screen name="SelectScheduleInReservation" component={SelectScheduleInReservationScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SelectMenu" component={SelectMenuScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SelectMenuDetail" component={SelectMenuDetailScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SelectTableOrTime" component={SelectTableOrTimeScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="CartAndPayment" component={CartAndPaymentScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="PaymentConfirmation" component={PaymentConfirmationScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="ReservationConfirm" component={ReservationConfirmScreen} options={{ headerShown: false }} />
+
+        <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
+      </>
+
+
+      //되어 있으면
+
+
+    }
+
+    
 
     </Stack.Navigator>
   );

@@ -27,7 +27,7 @@ export default function InputMenuScreen({}: InputMenuProps) {
     navigation.goBack();
   };
   const onPressNext = () => {
-    navigation.replace('InputMenu');
+    navigation.replace('InputMenu', {});
   };
 
   const addMenu = () => {
@@ -37,7 +37,7 @@ export default function InputMenuScreen({}: InputMenuProps) {
     }
     dispatch({
       type: 'ADD_MENU',
-      payload: { image: '', name: '', description: '', price: '' },
+      payload: { id: '', image: '', name: '', description: '', price: '' },
     });
   };
 
