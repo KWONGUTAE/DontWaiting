@@ -19,6 +19,7 @@ import { amenities, categories, days } from '../../../values/shop_info';
 import { isAllTimeMidnight } from '../../../hooks/time/TimeCheck';
 import { WritePageStyles } from '../../../../Styles/WritePage';
 import { InputTextMaxLength } from '../../../values/Length';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 
 
@@ -236,11 +237,14 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
           adjustToContentHeight={false}
         />}
 
-      <ScrollView
-        style={SafeAreaViewStyles.container}
-        ref={scrollViewRef}
+        <KeyboardAwareScrollView
+          style={SafeAreaViewStyles.container}
+          enableOnAndroid={true}          // 안드로이드에서도 동작
+          keyboardOpeningTime={0}         // iOS에서 키보드 애니메이션과 동기화
+          extraScrollHeight={50}          // 키보드 위에 여유 공간
+          enableAutomaticScroll={true}    // TextInput 선택 시 자동 스크롤
         >
-        <View style={WritePageStyles.container}>
+          <View style={WritePageStyles.container}>
           <Text style={WritePageStyles.title}>가게 정보 입력</Text>
           <Text style={WritePageStyles.subTitle}>사진 선택</Text>
           <MultiImagePicker
@@ -266,18 +270,21 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
 
           <Text style={WritePageStyles.subTitle}>카테고리 선택</Text>
           <View style={{flexDirection: 'row'}}>
+            {state.shop_category === '' ?
             <IconButton
               IconName="silverware-fork-knife"
               onPress={() => {onModalOpen('category');}}
               editWidth={4 / 3}
               editHeight={4 / 3}
               iconSize={35}
-            />
-            {/**
-              {state.shop_category !== '' &&
-                여기에 어떤 카테고리를 선택했는지 알려주는 코드 작성해야 함.
-              }
-             */}
+            /> :
+            <IconButton
+            title={state.shop_category}
+            onPress={() => {onModalOpen('category');}}
+            editWidth={4 / 3}
+            editHeight={4 / 3}
+            iconSize={35}
+          />}
           </View>
 
 
@@ -507,11 +514,9 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
             returnKeyType="next"
             onChangeText={(text) => dispatch({ type: 'SET_HOMEPAGE', payload: text })}
           />
-
-        </View>
-      </ScrollView>
+          </View>
+        </KeyboardAwareScrollView>
     </>
-
   );
 }
 

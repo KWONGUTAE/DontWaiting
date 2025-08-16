@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Gray, PrimaryColor } from '../../../Styles/Colors/Primary';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Dimensions } from 'react-native';
@@ -9,7 +9,7 @@ const width = (screenWidth - 16 * 2 - 20 * 5) / 4;
 
 interface props {
   title?: string;
-  IconName: string;
+  IconName?: string;
   onPress?: any;
   editWidth?: number;
   editHeight?: number;
@@ -29,18 +29,31 @@ export const IconButton = ({
     <TouchableOpacity
       style={[
         styles.block,
-        editWidth && editHeight
+        title && !IconName && editHeight
+        ? title.length >= 5
           ? {
-              width: width * editWidth,
+              width: 'auto',
+              paddingHorizontal: 12,
               height: width * editHeight,
             }
+          : editWidth && editHeight
+            ? { width: width * editWidth, height: width * editHeight }
+            : {}
+        : editWidth && editHeight
+          ? { width: width * editWidth, height: width * editHeight }
           : {},
       ]}
       onPress={onPress}
     >
-      <MaterialCommunityIcons name={IconName} size={iconSize ? iconSize : 25}/>
+      {IconName &&
+        <MaterialCommunityIcons name={IconName} size={iconSize ? iconSize : 25}/>
+      }
+      {(title && IconName) && <View style={styles.padding} />}
       {title &&
-        <Text style={styles.title}>
+        <Text style={[
+          styles.title,
+          !IconName && styles.onlyTitle, // IconName이 없을 때만 추가
+          ]}>
           {title}
         </Text>
       }
@@ -62,7 +75,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     color: PrimaryColor.BLACK,
-    marginTop: 10,
+  },
+  onlyTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: PrimaryColor.BLACK,
+  },
+  padding: {
+    paddingVertical: 4,
   },
 });
 
