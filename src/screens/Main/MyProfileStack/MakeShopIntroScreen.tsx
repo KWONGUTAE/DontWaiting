@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     width: screenWidth - 2 * 32,
     height: (screenWidth - 2 * 32) * aspectRatio,
     borderRadius: 8,
-    marginBottom: 48,
+    marginBottom: 96,
   },
 });
 

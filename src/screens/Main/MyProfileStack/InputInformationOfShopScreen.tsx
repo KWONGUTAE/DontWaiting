@@ -1,6 +1,6 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Button, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { MyProfileStackParamList } from '../../../navigations/types';
 import { useNavigation } from '@react-navigation/native';
 import { IIOS_FormReducer, initial_IIOS_State } from '../../../reducers/InputInformationOfShopReducer';
@@ -267,7 +267,7 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
           <Text style={WritePageStyles.subTitle}>카테고리 선택</Text>
           <View style={{flexDirection: 'row'}}>
             <IconButton
-              IconName="lunch-dining"
+              IconName="silverware-fork-knife"
               onPress={() => {onModalOpen('category');}}
               editWidth={4 / 3}
               editHeight={4 / 3}
@@ -284,7 +284,7 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
 
           <Text style={WritePageStyles.subTitle}>주소</Text>
           <IconButton
-            IconName="search"
+            IconName="map-marker"
             onPress={searchAddress}
             title="주소 검색"
             editWidth={4 / 3}
@@ -312,29 +312,32 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
 
           <Text style={WritePageStyles.subTitle}>영업시간</Text>
           {[...Array(7)].map((_, dayIndex) => (
-          // eslint-disable-next-line react-native/no-inline-styles
             <View key={dayIndex}>
             <View
-             style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              width: '100%',
-              }}
+             style={WritePageStyles.timeButtonContainer}
             >
               <Text style={{color: Gray.GRAY4}}>{days[dayIndex]}</Text>
-              <Button
-                title={`시작 ${formatTime(state.business_time[dayIndex][0])}`}
-                onPress={() => updateTimeScrollShow(dayIndex, 0, true)}/>
-              <Button
-                title={`종료 ${formatTime(state.business_time[dayIndex][1])}`}
-                onPress={() => updateTimeScrollShow(dayIndex, 1, true)}/>
-              <Button
-                title="휴무"
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
+                onPress={() => updateTimeScrollShow(dayIndex, 0, true)}
+              >
+                <Text>{`시작 ${formatTime(state.business_time[dayIndex][0])}`}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
+                onPress={() => updateTimeScrollShow(dayIndex, 1, true)}
+              >
+                <Text>{`종료 ${formatTime(state.business_time[dayIndex][1])}`}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
                 onPress={() => {
                   handleTimeChange(null, undefined, dayIndex, true, 0, true);
                   handleTimeChange(null, undefined, dayIndex, true, 1, true);
-                }}/>
+                }}
+              >
+                <Text>휴무</Text>
+              </TouchableOpacity>
             </View>
 
             {/* start */}
@@ -368,26 +371,30 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
           // eslint-disable-next-line react-native/no-inline-styles
             <View key={dayIndex}>
             <View
-             style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              width: '100%',
-              }}
+             style={WritePageStyles.timeButtonContainer}
             >
               <Text style={{color: Gray.GRAY4}}>{days[dayIndex]}</Text>
-              <Button
-                title={`시작 ${formatTime(state.break_time[dayIndex][0])}`}
-                onPress={() => updateTimeScrollShow(dayIndex, 0, false)}/>
-              <Button
-                title={`종료 ${formatTime(state.break_time[dayIndex][1])}`}
-                onPress={() => updateTimeScrollShow(dayIndex, 1, false)}/>
-              <Button
-                title="없음"
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
+                onPress={() => updateTimeScrollShow(dayIndex, 0, false)}
+              >
+                <Text>{`시작 ${formatTime(state.break_time[dayIndex][0])}`}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
+                onPress={() => updateTimeScrollShow(dayIndex, 1, false)}
+              >
+                <Text>{`종료 ${formatTime(state.break_time[dayIndex][1])}`}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={WritePageStyles.timeButton}
                 onPress={() => {
                   handleTimeChange(null, undefined, dayIndex, false, 0, true);
                   handleTimeChange(null, undefined, dayIndex, false, 1, true);
-                }}/>
+                }}
+              >
+                <Text>없음</Text>
+              </TouchableOpacity>
             </View>
 
             {/* start */}
@@ -453,7 +460,7 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
 
           <Text style={WritePageStyles.subTitle}>편의시설</Text>
           <IconButton
-            IconName="directions-car"
+            IconName="car"
             title="선택하기"
             onPress={() => {onModalOpen('amenities');}}
             editWidth={4 / 3}

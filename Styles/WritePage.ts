@@ -5,6 +5,7 @@ export const WritePageStyles = StyleSheet.create({
   container: {
     paddingHorizontal: 32,
     paddingVertical: 16,
+    marginBottom: 100,
     backgroundColor: PrimaryColor.WHITE,
   },
   title: {
@@ -27,5 +28,17 @@ export const WritePageStyles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 16,
+  },
+  timeButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: 28,
+  },
+  timeButton: {
+    backgroundColor: Gray.GRAY3,
+    padding: 8,
+    borderRadius: 8,
   },
 });
