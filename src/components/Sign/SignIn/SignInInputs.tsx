@@ -9,6 +9,8 @@ import { TextInputStyle } from '../../../../Styles/TextInput';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
+import { CredentialType } from '../../../type/CredentialType';
+import { saveCredential, loadCredential } from '../../../storages/auth';
 import { doRequest } from '../../../hooks/network/serverApi';
 
 export function SignInInputs() {
@@ -21,8 +23,9 @@ export function SignInInputs() {
   };
 
   const doLogin = () => {
-    const onLoginSuccess = (credentials: object) => {
-      console.log(credentials.session_token, credentials.refresh_token);
+    const onLoginSuccess = (credentials: CredentialType) => {
+      saveCredential('session-token', credentials.session_token);
+      saveCredential('refresh-token', credentials.refresh_token);
       navigation.navigate('MainTab', {
         screen: 'HomeStack',
         params: {
@@ -32,11 +35,15 @@ export function SignInInputs() {
       });
     }
 
+    const onLoginFail = (result: object) => {
+      Alert.alert("로그인 실패")
+    }
+
     console.log(state.email, state.password);
     doRequest('POST', '/session/login/', {
       'id': state.email,
       'pw': state.password
-    }, onLoginSuccess, () => {Alert.alert("로그인 실패")});
+    }, onLoginSuccess, onLoginFail);
   };
 
   const navigateToForgotID = () => {

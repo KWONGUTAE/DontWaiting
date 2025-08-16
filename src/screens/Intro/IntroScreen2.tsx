@@ -8,6 +8,7 @@ import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { IntroStyles } from '../../../Styles/IntroStyle';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
+import { markIntroPassed } from '../../storages/asyncStorage';
 
 function IntroScreen2() {
         const navigation = useNavigation<RootStackNavigationProp>();
@@ -28,7 +29,7 @@ function IntroScreen2() {
         rightButtonText="건너뛰기"
         onPress={{
           back: onPressBack,
-          right: onPressSign,
+          right: [onPressSign, markIntroPassed],
         }}
       />
       <View style={IntroStyles.block}>

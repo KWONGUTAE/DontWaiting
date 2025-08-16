@@ -9,7 +9,7 @@ import { TopButtons } from '../../components/Buttons/TopButtons';
 import { IntroStyles } from '../../../Styles/IntroStyle';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
-import { markIntroPassed } from '../../storages/auth/asyncStorage';
+import { markIntroPassed } from '../../storages/asyncStorage';
 
 //type IntroScreenRouteProp = RouteProp<RootStackParamList, 'Intro1'>;
 
