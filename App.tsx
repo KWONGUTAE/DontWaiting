@@ -8,9 +8,9 @@ function App() {
   return (
     <GestureHandlerRootView>
       <SafeAreaProvider>
-          <NavigationContainer>
-            <RootStack />
-          </NavigationContainer>
+        <NavigationContainer>
+          <RootStack />
+        </NavigationContainer>
       </SafeAreaProvider>
     </GestureHandlerRootView>
 

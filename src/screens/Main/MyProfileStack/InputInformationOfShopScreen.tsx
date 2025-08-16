@@ -50,9 +50,7 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
     navigation.goBack();
   };
   const onPressNext = () => {
-    navigation.navigate({'InputMenu', params: {
-      state,
-    }});
+    navigation.navigate('InputMenu', {state : {}});
   };
 
   // 아래 두개도 전역으로

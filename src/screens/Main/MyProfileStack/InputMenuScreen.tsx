@@ -27,7 +27,7 @@ export default function InputMenuScreen({}: InputMenuProps) {
     navigation.goBack();
   };
   const onPressNext = () => {
-    navigation.replace('InputMenu', {});
+    navigation.replace('InputMenu', { state : {} });
   };
 
   const addMenu = () => {

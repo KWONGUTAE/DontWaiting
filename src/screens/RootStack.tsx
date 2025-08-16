@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { RootStackParamList } from '../navigations/types';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MainTab from './Main/MainTab';
@@ -26,9 +26,9 @@ import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
 import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { PrimaryColor } from '../../Styles/Colors/Primary';
 import { isIntroPassed } from '../storages/auth/asyncStorage';
-//import MainIntroScreen from './Intro/MainIntroScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
 
 function RootStack() {
   return (
@@ -40,7 +40,7 @@ function RootStack() {
       }}
     >
 
-    {!isIntroPassed() &&
+    {
     <>
       <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
       <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
@@ -49,7 +49,6 @@ function RootStack() {
 
     {
       <>
-        
         <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
 
 
