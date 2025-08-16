@@ -1,6 +1,6 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Button, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Button, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { MyProfileStackParamList } from '../../../navigations/types';
 import { useNavigation } from '@react-navigation/native';
 import { IIOS_FormReducer, initial_IIOS_State } from '../../../reducers/InputInformationOfShopReducer';
@@ -183,10 +183,9 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
     state.shop_name !== '' &&
     state.shop_information !== '' &&
     state.shop_category !== '' &&
-    state.location !== '' &&
     state.location_explanation !== '' &&
     !isAllTimeMidnight(state.business_time)
-  )
+  );
 
   return (
     <>
@@ -195,7 +194,7 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
         right={true}
         rightButtonText="다음" // 텍스트 및 검사 완료 되어야지만 넘어갈 수 있도록 수정해야 함.
         style={{
-          rightButtonTextColor: isFormComplete() ? PrimaryColor.PRIMARY : Gray.GRAY3
+          rightButtonTextColor: isFormComplete() ? PrimaryColor.PRIMARY : Gray.GRAY3,
         }}
         onPress={{
           back: onPressBack,

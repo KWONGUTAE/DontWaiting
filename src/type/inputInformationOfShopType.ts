@@ -24,7 +24,7 @@ export interface ShopFacility {
 }
 
 export interface MenuItem {
-  id?: string;
+  id: string;
   image: string;        // 메뉴 사진 URI
   name: string;         // 메뉴 이름
   description: string;  // 메뉴 설명

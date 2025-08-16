@@ -14,20 +14,18 @@ interface props {
 export function CategoryButton({indexNum, Category}: props) {
   const newIndexNum = indexNum % 4;
   switch(newIndexNum) {
-    case 1: indexNum += 3;
-      break;
-    case 2: indexNum += 2;
-      break;
-    case 3: indexNum += 1;
-      break;
+    case 1: indexNum += 3; break;
+    case 2: indexNum += 2; break;
+    case 3: indexNum += 1; break;
   }
+
   const navigation = useNavigation<RootStackNavigationProp>();
   const iconButtons = Array.from({ length: indexNum }, (_, i) => ({
     index: i,
     datas: {
       title: Category ? titles[i] : ((i === 15) ? '더보기' : titles[i]),
       iconName: Category ? iconNames[i] : ((i === 15) ? 'plus' : iconNames[i]),
-      /**
+      /*
         onPress에 즉시 함수 실행 결과를 넣고 있다.
         navigation.navigate(...)는 호출 즉시 네비게이션을 수행한다.
         그래서 iconButtons 배열 생성 시점에 이미 네비게이션이 실행되고,

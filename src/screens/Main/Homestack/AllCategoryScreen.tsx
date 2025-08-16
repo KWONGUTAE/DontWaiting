@@ -19,7 +19,7 @@ function AllCategoryScreen({}: AllCategoryProps) {
           right={false}
           title="카테고리 전체보기"
         />
-        <CategoryButton indexNum={22} Category={true}/>
+        <CategoryButton indexNum={28} Category={true}/>
       </ScrollView>
     </>
   );

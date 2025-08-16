@@ -1,16 +1,19 @@
 export const titles = [
-  '내 주변', '타임어택', '데이트맛집', '나도갈래TOP',
-  '요즘뜨는', '나만알고싶은', '오마카세', '파인다이닝',
+  '내 주변', '타임어택', '할인/이벤트', '나도갈래',
+  '요즘뜨는', '숨은맛집', '분위기좋은', '데이트맛집',
+  '다이닝', '미슐랭·수상', '블루리본', '핫플',
+  '회식', '가족외식', '혼밥', '프라이빗룸',
   '한식', '중식', '일식', '양식',
-  '요즘뜨는', '나만알고싶은', '오마카세', '파인다이닝',
-  '오마카세', '파인다이닝', '카페/베이커리', '할인/이벤트',
-  '팝업스토어', '더보기',
+  '카페·빵', '채식·비건', '브런치', '신상오픈',
+  '무제한', '가성비', '여행지맛집', '팝업스토어',
+
 ];
 export const iconNames = [
-  'home', 'search', 'settings', 'person',
-  'photo-camera', 'chat', 'alarm', 'file-download',
-  'file-upload', 'help-outline', 'info', 'contacts',
-  'photo-camera', 'chat', 'alarm', 'file-download',
-  'logout', 'map', 'music-note', 'photo-library',
-  'photo-camera', 'chat',
+  'map-marker', 'clock-outline', 'ticket-percent', 'trophy',
+  'trending-up', 'magnify', 'hand-heart-outline', 'heart-outline',
+  'silverware-fork-knife', 'star-circle-outline', 'ribbon', 'fire',
+  'account-group', 'account-multiple', 'account', 'lock',
+  'rice', 'noodles', 'food-variant', 'food-steak',
+  'coffee', 'chat', 'bread-slice', 'leaf',
+  'infinity', 'star', 'airplane', 'store',
 ];

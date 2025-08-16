@@ -20,7 +20,7 @@ function HomeScreen({}: HomeProps) {
       <ScrollView style={HomeStyle.scrollView}>
         <HomeAd />
         <CategoryButton indexNum={16} Category={false} />
-        <MyFollowingPostsList/>
+        <MyFollowingPostsList />
         <StoresList StoreListTitle="타임어택" StoreListSubTitle="" />
         <StoresList StoreListTitle="최근 방문했어요" StoreListSubTitle="" />
         <StoresList StoreListTitle="할인/이벤트 가게만" StoreListSubTitle="" />
