@@ -3,7 +3,7 @@ import * as Keychain from 'react-native-keychain';
 // 저장
 export async function saveCredential(type: string, value: string) : Promise<boolean> {
   try {
-    const result = await Keychain.setGenericPassword('', value, {service: type});
+    const result = await Keychain.setGenericPassword('dummy', value, {service: type});
     console.log(result ? 'Credentials saved successfully!' : 'Could not save credentials');
     return !!result;
   } catch (error) {

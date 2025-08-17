@@ -43,7 +43,7 @@ function RootStack() {
     };
 
     const checkSign = async () => {
-      const sign_result = await loadCredential('session_token');
+      const sign_result = await loadCredential('session-token');
       setSignState(sign_result !== null);
     };
 
