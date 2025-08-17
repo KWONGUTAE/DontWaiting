@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { PrimaryColor } from './Colors/Primary';
+import { Gray } from './Colors/Primary';
 
 export const AdStyles = StyleSheet.create({
     HomeAdImage: {
       height: 200,
       width: '100%',
-      backgroundColor: PrimaryColor.DARKGRAY,
+      backgroundColor: Gray.GRAY4,
       borderRadius: 20,
     },
 });
