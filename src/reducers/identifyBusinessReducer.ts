@@ -1,4 +1,4 @@
-import { IB_FormAction, IB_FormState } from '../type/identifyBusinessFormType';
+import { IB_FormAction, IB_FormState } from '../type/shop/identifyBusinessFormType';
 
 // 초기 상태
 export const initial_IB_State: IB_FormState = {

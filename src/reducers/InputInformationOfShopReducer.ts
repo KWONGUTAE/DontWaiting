@@ -1,4 +1,4 @@
-import { IIOS_FormAction, IIOS_FormState } from '../type/inputInformationOfShopType';
+import { IIOS_FormAction, IIOS_FormState } from '../type/shop/inputInformationOfShopType';
 
 // 시간 초기화 함수
 const setHour = () => {

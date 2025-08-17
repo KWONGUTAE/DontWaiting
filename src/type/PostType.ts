@@ -1,4 +1,4 @@
-import { MenuItem } from './inputInformationOfShopType';
+import { MenuItem } from './shop/inputInformationOfShopType';
 
 // WritePostInfo
 export interface WPI_FormState {

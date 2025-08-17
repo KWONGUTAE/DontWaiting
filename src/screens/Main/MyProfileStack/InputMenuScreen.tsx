@@ -10,7 +10,7 @@ import { SafeAreaViewStyles } from '../../../../Styles/SafeAreaView';
 import { MainButton } from '../../../components/Buttons/MainButton';
 import { TextInputCustom } from '../../../components/Inputs/TextInputCustom';
 import { FlexedTextInput } from '../../../components/Inputs/FlexedTextInput';
-import { MenuItem } from '../../../type/inputInformationOfShopType';
+import { MenuItem } from '../../../type/shop/inputInformationOfShopType';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { IIOS_FormReducer, initial_IIOS_State } from '../../../reducers/InputInformationOfShopReducer';
 

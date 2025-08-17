@@ -13,7 +13,7 @@ import { IconButton } from '../../../components/Buttons/IconButton';
 import { Modalize } from 'react-native-modalize';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { MainButton } from '../../../components/Buttons/MainButton';
-import { ShopFacility } from '../../../type/inputInformationOfShopType';
+import { ShopFacility } from '../../../type/shop/inputInformationOfShopType';
 import MultiImagePicker from '../../../components/Images/MultiImagePicker';
 import { amenities, categories, days } from '../../../values/shop_info';
 import { isAllTimeMidnight } from '../../../hooks/time/TimeCheck';
