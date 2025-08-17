@@ -23,7 +23,9 @@ function MainTab() {
             screenOptions={{
                 headerShown: false,
                 tabBarStyle: {
-                borderTopWidth: 0,
+                borderTopWidth: 0.25,
+                borderRightWidth: 0.25,
+                borderLeftWidth: 0.25,
                 borderTopRightRadius: 25,
                 borderTopLeftRadius: 25,
                 position: 'absolute',
