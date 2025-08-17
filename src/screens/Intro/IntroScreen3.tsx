@@ -37,7 +37,8 @@ function IntroScreen3() {
           style={{
             marginBottom: 35,
           }}
-          onPress={[onPressStart, markIntroPassed]} />
+          onPress={() => {onPressStart(); markIntroPassed();}}
+        />
       </View>
     </SafeAreaView>
   );
