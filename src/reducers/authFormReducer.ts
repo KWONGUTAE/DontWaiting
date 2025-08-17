@@ -1,4 +1,4 @@
-import { authFormAction, authFormState } from '../type/authFormType';
+import { authFormAction, authFormState } from '../type/auth/authFormType';
 
 // 초기 상태
 export const initialAuthState: authFormState = {
