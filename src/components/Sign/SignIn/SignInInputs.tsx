@@ -46,7 +46,7 @@ export function SignInInputs({setLoginModalVisible}: props) {
     }
 
     setLoginModalVisible(true);
-    doRequest('POST', '/session/login/', {
+    doRequest('POST', '/session/login/', null, {
       'id': state.email,
       'pw': state.password,
     }, onLoginSuccess, onLoginFail);
