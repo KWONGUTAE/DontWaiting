@@ -71,9 +71,11 @@ function RootStack() {
           <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
         </>
       }
-      {!sign_state
-      ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-      :
+      {
+        !sign_state
+        ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
+        : <></>
+      }
       <>
         <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
         <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
@@ -100,7 +102,6 @@ function RootStack() {
         <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
         <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
       </>
-      }
       </Stack.Navigator>
     );
   }
