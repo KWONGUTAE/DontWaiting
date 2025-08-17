@@ -1,10 +1,9 @@
-/* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { TextButton } from '../../Buttons/TextButton';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { StoreItem } from '../../RenderItem/StoreItem/StoreItem';
-import { PrimaryColor } from '../../../../Styles/Colors/Primary';
+import { Gray, PrimaryColor } from '../../../../Styles/Colors/Primary';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 
 
@@ -34,54 +33,38 @@ export function StoresList({StoreListTitle, StoreListSubTitle}: storesListProp) 
   };
 
   return (
-    <View style={{backgroundColor: PrimaryColor.WHITE, marginBottom: 16, borderRadius: 25}} >
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', padding: 16, alignItems:'flex-start' }}>
+    <View style={styles.container} >
+      <View style={styles.headerConatiner}>
         <View>
-          <Text style={{fontSize: 18, fontWeight: 'bold'}}>{StoreListTitle}</Text>
-          <Text style={{fontSize: 12, color: PrimaryColor.DARKGRAY}}>{StoreListSubTitle}</Text>
+          <Text style={styles.title}>{StoreListTitle}</Text>
+          <Text style={styles.subTitle}>{StoreListSubTitle}</Text>
         </View>
-        <View style={{flexDirection: 'row', alignItems:'center'}}>
+        <View style={styles.seeMoreButton}>
           <TextButton title="더보기"/>
-          <MaterialIcons name="chevron-right" size={24} color={PrimaryColor.DARKGRAY} />
+          <MaterialIcons name="chevron-right" size={24} color={Gray.GRAY4} />
         </View>
       </View>
       {
         (StoreListTitle === '가격대별') &&
-        <View style={{alignItems: 'center'}}>
-        <Text style={{ marginTop: 10, fontSize: 16, fontWeight: 'bold' }}>
-          {customSteps[sliderValue[0]].toLocaleString()} ~ {customSteps[sliderValue[1]].toLocaleString()}원
-        </Text>
+        <View style={styles.byPriceSliderContainer}>
+          <Text style={styles.byPriceSliderText}>
+            {customSteps[sliderValue[0]].toLocaleString()} ~ {customSteps[sliderValue[1]].toLocaleString()}원
+          </Text>
 
-      <MultiSlider
-        values={sliderValue}
-        min={0}
-        max={customSteps.length - 1}
-        step={1}
-        onValuesChange={handleValuesChange}
-        allowOverlap={false}
-        snapped
-        selectedStyle={{
-          backgroundColor: PrimaryColor.PRIMARY, // 선택된 구간 (초록)
-          height: 8,
-        }}
-        unselectedStyle={{
-          backgroundColor: PrimaryColor.GRAY,
-          height: 6,
-        }}
-        markerStyle={{
-          backgroundColor: PrimaryColor.PRIMARY,
-          height: 28,
-          width: 28,
-          borderRadius: 999,
-          borderWidth: 2,
-          borderColor: PrimaryColor.WHITE,
-        }}
-        pressedMarkerStyle={{
-          height: 32,
-          width: 32,
-        }}
-      />
-    </View>
+          <MultiSlider
+            values={sliderValue}
+            min={0}
+            max={customSteps.length - 1}
+            step={1}
+            onValuesChange={handleValuesChange}
+            allowOverlap={false}
+            snapped
+            selectedStyle={styles.selectedStyle}
+            unselectedStyle={styles.unselectedStyle}
+            markerStyle={styles.markerStyle}
+            pressedMarkerStyle={styles.pressedMarkerStyle}
+          />
+        </View>
       }
 
         <FlatList
@@ -99,3 +82,56 @@ export function StoresList({StoreListTitle, StoreListSubTitle}: storesListProp) 
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: PrimaryColor.WHITE,
+    marginBottom: 16,
+    borderRadius: 25,
+  },
+  headerConatiner: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 16,
+    alignItems:'flex-start',
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  subTitle: {
+    fontSize: 12,
+    color: Gray.GRAY4,
+  },
+  seeMoreButton: {
+    flexDirection: 'row',
+    alignItems:'center',
+  },
+  byPriceSliderContainer: {
+    alignItems: 'center',
+  },
+  byPriceSliderText: {
+    marginTop: 10,
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  selectedStyle: {
+    backgroundColor: PrimaryColor.PRIMARY, // 선택된 구간 (초록)
+    height: 8,
+  },
+  unselectedStyle: {
+    backgroundColor: Gray.GRAY3,
+    height: 6,
+  },
+  markerStyle: {
+    backgroundColor: PrimaryColor.PRIMARY,
+    height: 28,
+    width: 28,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: PrimaryColor.WHITE,
+  },
+  pressedMarkerStyle: {
+    height: 32,
+    width: 32,
+  },
+});
