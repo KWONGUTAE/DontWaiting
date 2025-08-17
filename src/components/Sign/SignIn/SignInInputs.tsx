@@ -9,13 +9,16 @@ import { TextInputStyle } from '../../../../Styles/TextInput';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
-import { CredentialType } from '../../../type/CredentialType';
+import { CredentialType } from '../../../type/auth/CredentialType';
 import { saveCredential } from '../../../storages/auth';
 import { doRequest } from '../../../hooks/network/serverApi';
+import { useSign } from '../../../Contexts/SignContext';
 
 export function SignInInputs() {
   const navigation = useNavigation<RootStackNavigationProp>();
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
+  const { setSignButtonState } = useSign();
+
 
   const passwordRef = useRef<TextInput>(null);
   const focusPassWordInput = () => {
@@ -26,6 +29,7 @@ export function SignInInputs() {
     const onLoginSuccess = (credentials: CredentialType) => {
       saveCredential('session-token', credentials.session_token);
       saveCredential('refresh-token', credentials.refresh_token);
+      setSignButtonState(prev => !prev);
       navigation.navigate('MainTab', {
         screen: 'HomeStack',
         params: {
