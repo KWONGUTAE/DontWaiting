@@ -48,7 +48,7 @@ function RootStack() {
     };
 
     const checkSign = async () => {
-      const sign_result = await loadCredential('session_token');
+      const sign_result = await loadCredential('session-token');
       console.log('sign_result', sign_result);
       if (sign_result !== null) {
         setSignState(true);
