@@ -18,7 +18,7 @@ export async function getData(key: string) : Promise<string | null> {
 }
 
 export async function markIntroPassed() : Promise<boolean> {
-  return await storeData('introPassed', '');
+  return await storeData('introPassed', 'T');
 }
 
 export async function isIntroPassed() : Promise<boolean> {
