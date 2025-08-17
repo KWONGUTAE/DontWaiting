@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
-import { markIntroPassed } from '../../storages/auth/asyncStorage';
+import { markIntroPassed } from '../../storages/asyncStorage';
 
 
 function IntroScreen3() {
@@ -37,7 +37,8 @@ function IntroScreen3() {
           style={{
             marginBottom: 35,
           }}
-          onPress={[onPressStart, markIntroPassed]} />
+          onPress={() => {onPressStart(); markIntroPassed();}}
+        />
       </View>
     </SafeAreaView>
   );

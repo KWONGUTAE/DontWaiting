@@ -25,7 +25,7 @@ import WriteReviewScreen from './Others/UsingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
 import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { PrimaryColor } from '../../Styles/Colors/Primary';
-import { isIntroPassed } from '../storages/auth/asyncStorage';
+import { isIntroPassed } from '../storages/asyncStorage';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
