@@ -65,7 +65,7 @@ function MyProfileScreen({}: MyProfileProps) {
 
     const sessionToken = await loadCredential('session-token');
     if (sessionToken !== null) {
-      doRequest('GET', '/api/customer/', sessionToken, null, onFetchProfileSuccess, onFetchProfileFail);
+      doRequest('GET', '/api/customer/me/', sessionToken, null, onFetchProfileSuccess, onFetchProfileFail);
     }
   }
 
