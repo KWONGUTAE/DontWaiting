@@ -11,6 +11,6 @@ export function SafeAreaHeaderView({white}: color) {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={{ height: insets.top, backgroundColor: white ? PrimaryColor.WHITE : Gray.GRAY1}} />
+    <View style={{ height: insets.top, backgroundColor: white ? PrimaryColor.WHITE : Gray.GRAY2}} />
   );
 }
