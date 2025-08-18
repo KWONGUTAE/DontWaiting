@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native';
 import { SignTabParamList } from '../../navigations/types';
 import { SignInInputs } from '../../components/Sign/SignIn/SignInInputs';
 import { SignInButtons } from '../../components/Sign/SignIn/SignInButtons';
-import ModalDialog from '../../components/RenderItem/ModalDialog';
+import SimpleModalDialog from '../../components/RenderItem/SimpleModalDialog';
 
 type Props = NativeStackScreenProps<SignTabParamList, 'SignIn'>;
 
@@ -13,7 +13,7 @@ function SignInScreen({}: Props) {
   
   return (
     <ScrollView>
-      <ModalDialog text='로그인 중' modalVisible={loginModalVisible} ></ModalDialog>
+      <SimpleModalDialog modalVisible={loginModalVisible} ></SimpleModalDialog>
       <SignInInputs setLoginModalVisible={setLoginModalVisible} />
       <SignInButtons />
     </ScrollView>
