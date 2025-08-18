@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useReducer, useRef } from 'react';
+import React, { Dispatch, SetStateAction, useReducer, useRef, useState } from 'react';
 import { TextInput, View, Alert } from 'react-native';
 import { PrimaryColor } from '../../../../Styles/Colors/Primary';
 import { MainButton } from '../../Buttons/MainButton';
@@ -14,7 +14,11 @@ import { saveCredential } from '../../../storages/auth';
 import { doRequest } from '../../../hooks/network/serverApi';
 import { useSign } from '../../../Contexts/SignContext';
 
-export function SignInInputs() {
+interface props {
+  setLoginModalVisible: Dispatch<SetStateAction<boolean>>;
+}
+
+export function SignInInputs({setLoginModalVisible}: props) {
   const navigation = useNavigation<RootStackNavigationProp>();
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
   const { setSignButtonState } = useSign();
@@ -29,7 +33,7 @@ export function SignInInputs() {
     const onLoginSuccess = (credentials: CredentialType) => {
       saveCredential('session-token', credentials.session_token);
       saveCredential('refresh-token', credentials.refresh_token);
-      setSignButtonState(prev => !prev);
+      setLoginModalVisible(false);
       navigation.navigate('MainTab', {
         screen: 'HomeStack',
         params: {
@@ -40,10 +44,12 @@ export function SignInInputs() {
     };
 
     const onLoginFail = (result: object) => {
-      Alert.alert('로그인 실패');
-    };
+      setLoginModalVisible(false);
+      Alert.alert("로그인 실패");
+    }
 
-    doRequest('POST', '/session/login/', {
+    setLoginModalVisible(true);
+    doRequest('POST', '/session/login/', null, {
       'id': state.email,
       'pw': state.password,
     }, onLoginSuccess, onLoginFail);
@@ -55,6 +61,14 @@ export function SignInInputs() {
   const navigateToForgotPW = () => {
     navigation.navigate('SignTab', {screen: 'ForgotPW'});
   };
+
+  // loadCredential('session-token').then( (value) => {
+  //   if (value !== null) {
+  //     loadCredential('refresh-token').then( (value) => {
+  //       if (value !== null) { doLogin() }
+  //     })
+  //   }
+  // })
 
   return (
       <View style={SignTabStyle.SignInblock}>
