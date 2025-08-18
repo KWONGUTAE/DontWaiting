@@ -32,8 +32,8 @@ import { loadCredential } from '../storages/auth';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function RootStack() {
-  const [intro_state, setIntroState] = useState<boolean | null>(null);
-  const [sign_state, setSignState] = useState<boolean | null>(null);
+  const [introState, setIntroState] = useState<boolean | null>(null);
+  const [signState, setSignState] = useState<boolean | null>(null);
 
 
   useEffect(() => {
@@ -51,7 +51,7 @@ function RootStack() {
     checkIntro();
   }, []);
 
-  if (intro_state === null || sign_state === null) {
+  if (introState === null || signState === null) {
     return (<View></View>);
   } else {
     return (
@@ -64,7 +64,7 @@ function RootStack() {
       >
 
       {
-        !intro_state &&
+        !introState &&
         <>
           <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
           <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
@@ -72,9 +72,8 @@ function RootStack() {
         </>
       }
       {
-        !sign_state
-        ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-        : <></>
+        !signState
+        && <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
       }
       <>
         <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
