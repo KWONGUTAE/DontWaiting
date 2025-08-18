@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { RootStackParamList } from '../navigations/types';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MainTab from './Main/MainTab';
@@ -27,57 +28,53 @@ import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { PrimaryColor } from '../../Styles/Colors/Primary';
 import { isIntroPassed } from '../storages/asyncStorage';
 import { loadCredential } from '../storages/auth';
-import { useSign } from '../Contexts/SignContext';
-
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function RootStack() {
-  const [intro_state, setIntroState] = useState(true);
-  const [sign_state, setSignState] = useState(false);
-  const { signButtonState } = useSign();
-  console.log('signbutonState', signButtonState);
+  const [introState, setIntroState] = useState<boolean | null>(null);
+  const [signState, setSignState] = useState<boolean | null>(null);
+
 
   useEffect(() => {
     const checkIntro = async () => {
       const intro_result = await isIntroPassed();
-      console.log('intro_result', intro_result);
-      if (intro_result === false) {
-        setIntroState(false);
-      }
+      setIntroState(intro_result === true);
     };
 
     const checkSign = async () => {
-      const sign_result = await loadCredential('session_token');
-      console.log('sign_result', sign_result);
-      if (sign_result !== null) {
-        setSignState(true);
-      }
+      const sign_result = await loadCredential('session-token');
+      setSignState(sign_result !== null);
     };
 
     checkSign();
     checkIntro();
-  }, [signButtonState]);
+  }, []);
 
-  return (
-    <Stack.Navigator
-      screenOptions={{
-        contentStyle: {
-          backgroundColor: PrimaryColor.WHITE,
-        },
-      }}
-    >
+  if (introState === null || signState === null) {
+    return (<View></View>);
+  } else {
+    return (
+      <Stack.Navigator
+        screenOptions={{
+          contentStyle: {
+            backgroundColor: PrimaryColor.WHITE,
+          },
+        }}
+      >
 
-    {(intro_state === true) &&
-      <>
-        <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
-        <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
-        <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
-      </>
-    }
-    {(sign_state === false)
-      ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-      :
+      {
+        !introState &&
+        <>
+          <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
+          <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
+          <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
+        </>
+      }
+      {
+        !signState
+        && <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
+      }
       <>
         <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
         <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
@@ -104,9 +101,10 @@ function RootStack() {
         <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
         <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
       </>
-    }
-    </Stack.Navigator>
-  );
+      </Stack.Navigator>
+    );
+  }
+
 }
 
 

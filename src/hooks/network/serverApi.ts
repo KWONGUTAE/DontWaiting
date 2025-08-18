@@ -1,7 +1,14 @@
-export function doRequest(method, endpoint, data, successCallback, failCallback) {
+export function doRequest(
+  method: string,
+  endpoint: string,
+  authToken: string | null,
+  data: any,
+  successCallback: (response: any) => void,
+  failCallback: (reason: any) => void
+) {
   const BASE_URL = `https://dwt-test.resf.pe.kr:57394`;
 
-  const options = {
+  const options: any = {
     method: method,
     headers: {
       "Content-Type": "application/json",
@@ -11,8 +18,9 @@ export function doRequest(method, endpoint, data, successCallback, failCallback)
   if (!(method in ['GET', 'OPTIONS']) && data !== null) {
     options['body'] = JSON.stringify(data);
   }
-
-  console.log(method, BASE_URL + endpoint, options['body']);
+  if (authToken !== null) {
+    options['headers']['Authorization'] = `Token ${authToken}`;
+  }
 
   fetch(BASE_URL + endpoint, options).then(
     (response) => {

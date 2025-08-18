@@ -30,7 +30,7 @@ function IntroScreen1() {
         right={true}
         rightButtonText="건너뛰기"
         onPress={{
-          right: [onPressSign, markIntroPassed],
+          right: () => {onPressSign(); markIntroPassed();},
         }}
       />
       <View style={IntroStyles.block}>
