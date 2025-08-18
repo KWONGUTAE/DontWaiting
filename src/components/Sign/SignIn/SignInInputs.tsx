@@ -12,7 +12,6 @@ import { authFormReducer, initialAuthState } from '../../../reducers/authFormRed
 import { CredentialType } from '../../../type/auth/CredentialType';
 import { saveCredential } from '../../../storages/auth';
 import { doRequest } from '../../../hooks/network/serverApi';
-import { useSign } from '../../../Contexts/SignContext';
 
 interface props {
   setLoginModalVisible: Dispatch<SetStateAction<boolean>>;
@@ -21,8 +20,6 @@ interface props {
 export function SignInInputs({setLoginModalVisible}: props) {
   const navigation = useNavigation<RootStackNavigationProp>();
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
-  const { setSignButtonState } = useSign();
-
 
   const passwordRef = useRef<TextInput>(null);
   const focusPassWordInput = () => {
