@@ -123,6 +123,8 @@ project.ext.vectoricons = [
         'MaterialCommunityIcons.ttf',
         'MaterialIcons.ttf',
         'FontAwesome.ttf',
+        'FontAwesome5.ttf',
+        'Ionicons.ttf'
         ]
 ]
 apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
