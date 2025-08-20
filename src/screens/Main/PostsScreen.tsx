@@ -43,6 +43,25 @@ function PostsScreen({}: PostsProps) {
     }
   };
 
+  const dummy_posts = [
+    {
+      id: '1',
+      thumbnail: 'https://reactnative.dev/img/tiny_logo.png',
+      createdAt: '1',
+    },
+    {
+      id: '2',
+      thumbnail: 'https://reactnative.dev/img/tiny_logo.png',
+      createdAt: '2',
+    },
+    {
+      id: '3',
+      thumbnail: 'https://reactnative.dev/img/tiny_logo.png',
+      createdAt: '3',
+    },
+  ];
+
+
   /*
   useEffect(() => {
     fetchPosts();
@@ -70,7 +89,7 @@ function PostsScreen({}: PostsProps) {
       </View>
       <View style={styles.container}>
         <FlatList
-          data={posts}
+          data={dummy_posts}
           keyExtractor={(item) => item.id}
           renderItem={renderItem}
           onEndReached={fetchPosts}
@@ -96,7 +115,7 @@ const styles = StyleSheet.create({
   },
   image: {
     width: screenWidth / 3,
-    height: 200,
+    height: screenWidth / 3,
   },
 });
 
