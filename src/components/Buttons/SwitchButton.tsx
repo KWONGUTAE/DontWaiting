@@ -6,39 +6,40 @@ import { switchButtonStyles } from '../../../Styles/switchButton';
 type buttonState = {
   title1: string;
   title2: string;
-  myTableButton: boolean;
-  onPress: () => void;
+  title1Button: boolean;
+  title2Button: boolean;
+  onPress: Array<() => void>;
 }
 
-export function SwitchButton({title1, title2, myTableButton, onPress}: buttonState) {
+export function SwitchButton({title1, title2, title1Button, title2Button, onPress}: buttonState) {
   return (
     <View style={switchButtonStyles.switchButtonContainer}>
     <TouchableOpacity
       style={[
         switchButtonStyles.my_switch_button,
         switchButtonStyles.my_table_left_button,
-        {backgroundColor: myTableButton ? PrimaryColor.WHITE : Gray.GRAY2},
+        {backgroundColor: title1Button ? PrimaryColor.WHITE : Gray.GRAY2},
       ]}
-      onPress={onPress}
+      onPress={onPress[0]}
     >
       <Text
         style={[
           switchButtonStyles.switch_button_title,
-          {color: myTableButton ? PrimaryColor.BLACK : Gray.GRAY4},
+          {color: title1Button ? PrimaryColor.BLACK : Gray.GRAY4},
         ]}>{title1}</Text>
     </TouchableOpacity>
       <TouchableOpacity
         style={[
           switchButtonStyles.my_switch_button,
           switchButtonStyles.my_table_right_button,
-          {backgroundColor: myTableButton ? Gray.GRAY2 : PrimaryColor.WHITE},
+          {backgroundColor: title2Button ? PrimaryColor.WHITE : Gray.GRAY2},
         ]}
-        onPress={onPress}
-      >
+        onPress={onPress[1]}
+        >
         <Text
             style={[
               switchButtonStyles.switch_button_title,
-            {color: myTableButton ? Gray.GRAY4 : PrimaryColor.BLACK},
+            {color: title2Button ? PrimaryColor.BLACK : Gray.GRAY4},
           ]}>{title2}</Text>
       </TouchableOpacity>
     </View>

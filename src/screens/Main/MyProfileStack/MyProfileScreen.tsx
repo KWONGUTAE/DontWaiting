@@ -74,7 +74,7 @@ function MyProfileScreen({}: MyProfileProps) {
   // 본인의 가게 정보도 가져와야 함.
   // shop renderItem 컴포넌트도 만들어야 함.
 
-  // TODO: 처음 창 불러올 때만 Profile 가져오기 
+  // TODO: 처음 창 불러올 때만 Profile 가져오기
   if (!profileFetched) {
     fetchProfile();
     setProfileFetched(true);

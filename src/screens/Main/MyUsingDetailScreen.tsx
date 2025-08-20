@@ -12,11 +12,17 @@ import { screenHeight } from '../../values/ScreenHeightWidth';
 type MyUsingDetailProps = NativeStackScreenProps<MainTabParamList, 'MyUsingDetail'>;
 
 function MyUsingDetailScreen({}: MyUsingDetailProps) {
-  const [myTableButton, setMyTableButton] = useState(true);
+  const [myTable, setMyTable] = useState(true);
+  const [myPayment, setMyPayment] = useState(false);
   const [contents, setContent] = useState('');
 
-  const switchButton = () => {
-    setMyTableButton(prev => !prev);
+  const myTableButton = () => {
+    setMyTable(true);
+    setMyPayment(false);
+  };
+  const myPaymentButton = () => {
+    setMyTable(false);
+    setMyPayment(true);
   };
 
   // 이용중인 테이블 있는지 체크하는 함수
@@ -34,8 +40,9 @@ function MyUsingDetailScreen({}: MyUsingDetailProps) {
         <SwitchButton
           title1="나의 테이블"
           title2="결제 내역"
-          myTableButton={myTableButton}
-          onPress={switchButton}/>
+          title1Button={myTable}
+          title2Button={myPayment}
+          onPress={[myTableButton, myPaymentButton]}/>
         {
           contents === '' ? (
             <View style={{alignItems: 'center', justifyContent: 'center', marginTop: 20, borderRadius: 20, height: screenHeight / 3 * 2, backgroundColor: Gray.GRAY2}}>
