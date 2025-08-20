@@ -5,7 +5,7 @@ import { MyProfileStackParamList } from '../../../navigations/types';
 import { IB_FormReducer, initial_IB_State } from '../../../reducers/identifyBusinessReducer';
 import { TextInputStyle } from '../../../../Styles/TextInput';
 import { SafeAreaViewStyles } from '../../../../Styles/SafeAreaView';
-import { PrimaryColor } from '../../../../Styles/Colors/Primary';
+import { Gray, PrimaryColor } from '../../../../Styles/Colors/Primary';
 import { Asset, launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { MainButton } from '../../../components/Buttons/MainButton';
 import { TopButtons } from '../../../components/Buttons/TopButtons';
@@ -130,6 +130,7 @@ function IdentifyBusinessScreen({}: IdentifyBusinessProps) {
             <TextInput
               style={TextInputStyle.TextInput}
               placeholder="사업자등록번호 입력"
+              placeholderTextColor={Gray.GRAY4}
               value={state.business_number}
               onChangeText={(text) => dispatch({ type: 'SET_BUSINESS_NUMBER', payload: text.replace(/[^0-9]/g, '') })}
               keyboardType="numeric"
@@ -144,6 +145,7 @@ function IdentifyBusinessScreen({}: IdentifyBusinessProps) {
           <TextInput
             style={TextInputStyle.TextInput}
             placeholder="상호명 입력"
+            placeholderTextColor={Gray.GRAY4}
             value={state.shop_name}
             onChangeText={(text) => dispatch({ type: 'SET_SHOP_NAME', payload: text })}
           />
@@ -151,6 +153,7 @@ function IdentifyBusinessScreen({}: IdentifyBusinessProps) {
           <TextInput
             style={TextInputStyle.TextInput}
             placeholder="대표자 이름 입력"
+            placeholderTextColor={Gray.GRAY4}
             value={state.exponent}
             onChangeText={(text) => dispatch({ type: 'SET_EXPONENT', payload: text })}
           />
