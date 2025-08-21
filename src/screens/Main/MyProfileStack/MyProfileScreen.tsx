@@ -54,7 +54,7 @@ function MyProfileScreen({}: MyProfileProps) {
         postCount: response.post_count,
         followerCount: response.follower_count,
         followingCount: response.following_count,
-      })
+      });
       setProfileFetched(true);
     };
 
@@ -67,7 +67,7 @@ function MyProfileScreen({}: MyProfileProps) {
     if (sessionToken !== null) {
       doRequest('GET', '/api/customer/me/', sessionToken, null, onFetchProfileSuccess, onFetchProfileFail);
     }
-  }
+  };
 
   // 서버에서 유저 정보 다 가져와야 함. -> 완료
   // 본인이 올린 게시물도 가져와야 하고,
