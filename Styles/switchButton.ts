@@ -6,7 +6,7 @@ export const switchButtonStyles = StyleSheet.create({
     backgroundColor: Gray.GRAY2,
     borderRadius: 20,
     height: 54,
-    marginTop: 32,
+    marginVertical: 16,
     flexDirection: 'row',
     alignItems: 'center',
   },
