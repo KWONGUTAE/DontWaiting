@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Gray, PrimaryColor } from '../../../Styles/Colors/Primary';
 import { switchButtonStyles } from '../../../Styles/switchButton';
+import { ShadowStyle } from '../../../Styles/Shadow';
 
 type buttonState = {
   title1: string;
@@ -19,6 +20,7 @@ export function SwitchButton({title1, title2, title1Button, title2Button, onPres
         switchButtonStyles.my_switch_button,
         switchButtonStyles.my_table_left_button,
         {backgroundColor: title1Button ? PrimaryColor.WHITE : Gray.GRAY2},
+        title1Button && ShadowStyle.container,
       ]}
       onPress={onPress[0]}
     >
@@ -33,6 +35,7 @@ export function SwitchButton({title1, title2, title1Button, title2Button, onPres
           switchButtonStyles.my_switch_button,
           switchButtonStyles.my_table_right_button,
           {backgroundColor: title2Button ? PrimaryColor.WHITE : Gray.GRAY2},
+          title2Button && ShadowStyle.container,
         ]}
         onPress={onPress[1]}
         >
