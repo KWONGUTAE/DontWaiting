@@ -1,5 +1,6 @@
 export const PrimaryColor = {
     PRIMARY: '#AD46E0',
+    PRIMARY_LIGHT: '#EEDAF8',
     WHITE: '#ffffff',
     BLACK: '#252525',
 };
