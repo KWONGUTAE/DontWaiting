@@ -14,6 +14,8 @@ interface props {
   editWidth?: number;
   editHeight?: number;
   iconSize?: number;
+  block?: boolean;
+  color?: string;
 }
 
 export const IconButton = ({
@@ -23,14 +25,17 @@ export const IconButton = ({
   editWidth,
   editHeight,
   iconSize,
+  block = true,
+  color = PrimaryColor.BLACK,
 }: props) => {
 
   return (
     <TouchableOpacity
       style={[
-        styles.block,
+        block && styles.block,
         title && !IconName && editHeight
         ? title.length >= 5
+          // eslint-disable-next-line react-native/no-inline-styles
           ? {
               width: 'auto',
               paddingHorizontal: 12,
@@ -46,7 +51,7 @@ export const IconButton = ({
       onPress={onPress}
     >
       {IconName &&
-        <MaterialCommunityIcons name={IconName} size={iconSize ? iconSize : 25}/>
+        <MaterialCommunityIcons name={IconName} size={iconSize ? iconSize : 25} color={color}/>
       }
       {(title && IconName) && <View style={styles.padding} />}
       {title &&
