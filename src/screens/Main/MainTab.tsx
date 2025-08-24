@@ -40,8 +40,7 @@ function MainTab() {
                     tabBarIcon: ({ color, size }) => (
                       <MaterialIcons name="home-filled" color={color} size={size} />
                     ),
-                  }}
-            />
+                }}/>
             <Tab.Screen
                 name="Posts"
                 component={PostsScreen}
@@ -66,7 +65,7 @@ function MainTab() {
                 options={{
                     tabBarLabel: '나의 테이블',
                     tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="table-chair" color={color} size={size} />
+                        <MaterialIcons name="table-bar" color={color} size={size} />
                     ),
                 }}/>
             <Tab.Screen
