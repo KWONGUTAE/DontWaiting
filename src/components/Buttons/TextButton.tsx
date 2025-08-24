@@ -5,26 +5,26 @@ import { FontWeight } from '../../../Styles/text';
 
 
 interface props {
-    title?: string;
-    style?: {
-        marginBottom?: number;
-        marginTop?: number;
-    };
-    textStyle?: {
-      titleSize?: number;
-      titleColor?: string;
-      fontWeight?: FontWeight;
-    },
-    onPress?: any;
+  title?: string;
+  style?: {
+    marginBottom?: number;
+    marginTop?: number;
+  };
+  textStyle?: {
+    titleSize?: number;
+    titleColor?: string;
+    fontWeight?: FontWeight;
+  },
+  onPress?: any;
 }
 
 export const TextButton = ({ title, style, textStyle, onPress }: props) => {
     return (
       <TouchableOpacity
         style={[
-            styles.block,
-            style?.marginTop ? { marginTop: style.marginTop } : null,
-            style?.marginBottom ? { marginBottom: style.marginBottom } : null,
+          styles.block,
+          style?.marginTop ? { marginTop: style.marginTop } : null,
+          style?.marginBottom ? { marginBottom: style.marginBottom } : null,
         ]}
         onPress={onPress}
       >
@@ -43,15 +43,15 @@ export const TextButton = ({ title, style, textStyle, onPress }: props) => {
   };
 
 const styles = StyleSheet.create({
-    block: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    title: {
-        fontSize: 16,
-        fontWeight: '400',
-        color: Gray.GRAY4,
-    },
+  block: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: '400',
+    color: Gray.GRAY4,
+  },
 });
 
 

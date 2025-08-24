@@ -61,7 +61,7 @@ function MyProfileScreen({}: MyProfileProps) {
     const onFetchProfileFail = (result: object) => {
       Alert.alert("사용자 정보 확인 실패");
       // setProfileFetched(false);
-    }
+    };
 
     const sessionToken = await loadCredential('session-token');
     if (sessionToken !== null) {
