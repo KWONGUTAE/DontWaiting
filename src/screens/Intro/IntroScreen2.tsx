@@ -11,16 +11,14 @@ import { SafeAreaViewStyles } from '../../../Styles/SafeAreaView';
 import { markIntroPassed } from '../../storages/asyncStorage';
 
 function IntroScreen2() {
-        const navigation = useNavigation<RootStackNavigationProp>();
-        const onPressBack = () => {
-          navigation.goBack();
-        };
-        const onPressNext = () => {
-          navigation.navigate('Intro3');
-        };
-        const onPressSign = () => {
-          navigation.navigate('SignTab', {screen: 'SignIn'});
-        };
+  const navigation = useNavigation<RootStackNavigationProp>();
+
+  const onPressNext = () => {
+    navigation.navigate('Intro3');
+  };
+  const onPressSign = () => {
+    navigation.navigate('SignTab', {screen: 'SignIn'});
+  };
   return (
     <SafeAreaView style={SafeAreaViewStyles.container}>
       <TopButtons
@@ -28,7 +26,6 @@ function IntroScreen2() {
         right={true}
         rightButtonText="건너뛰기"
         onPress={{
-          back: onPressBack,
           right: () => {onPressSign(); markIntroPassed();},
         }}
       />

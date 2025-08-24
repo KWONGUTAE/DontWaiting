@@ -1,6 +1,7 @@
 import React from 'react';
 import {ActivityIndicator, Modal, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import { PrimaryColor } from '../../../Styles/Colors/Primary';
 
 interface props {
   modalVisible: boolean;
@@ -15,9 +16,9 @@ export default function SimpleModalDialog({modalVisible}: props) {
             flex: 1,
             justifyContent: 'center',
             alignItems: 'center',
-            backgroundColor: '#00000040'
+            backgroundColor: PrimaryColor.BLACK,
           }}>
-          <ActivityIndicator size="large" color="black"></ActivityIndicator>
+          <ActivityIndicator size="large" color="black" />
         </View>
       </Modal>
     </SafeAreaView>

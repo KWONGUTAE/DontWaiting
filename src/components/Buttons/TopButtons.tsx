@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { useNavigation } from '@react-navigation/native';
 
 interface props {
     back?: boolean;
@@ -20,43 +21,50 @@ interface props {
     };
 }
 
+
+
 export const TopButtons = ({back, right, title, rightButtonText, style, onPress }: props) => {
-return (
-    <View style={styles.block}>
-        <TouchableOpacity
-            style={[
-                styles.backButton,
-            ]}
-            onPress={onPress?.back}
-        >
-            <Icon name="arrow-back-ios" size={24} color={back ? PrimaryColor.BLACK : PrimaryColor.WHITE} />
-        </TouchableOpacity>
-        <Text style={[
-            styles.title,
-            // eslint-disable-next-line react-native/no-inline-styles
-            (!right && { marginRight: 150 }),
-        ]}>
-            {title}
-        </Text>
+    const navigation = useNavigation();
+    const onPressBack = () => {
+        navigation.goBack();
+      };
+
+    return (
+        <View style={styles.block}>
             <TouchableOpacity
                 style={[
-                    styles.rightButton,
+                    styles.backButton,
                 ]}
-                onPress={onPress?.right}
+                onPress={onPressBack}
             >
-                <Text
-                    style={[
-                        styles.rightButtonTitle,
-                        right && {color: PrimaryColor.PRIMARY},
-                        style?.rightButtonTextSize ? { fontSize: style.rightButtonTextSize } : null,
-                        style?.rightButtonTextColor ? { color: style.rightButtonTextColor } : null,
-                    ]}
-                >
-                    {rightButtonText}
-                </Text>
+                <Icon name="arrow-back-ios" size={24} color={back ? PrimaryColor.BLACK : PrimaryColor.WHITE} />
             </TouchableOpacity>
-        </View>
-    );
+            <Text style={[
+                styles.title,
+                // eslint-disable-next-line react-native/no-inline-styles
+                (!right && { marginRight: 150 }),
+            ]}>
+                {title}
+            </Text>
+                <TouchableOpacity
+                    style={[
+                        styles.rightButton,
+                    ]}
+                    onPress={onPress?.right}
+                >
+                    <Text
+                        style={[
+                            styles.rightButtonTitle,
+                            right && {color: PrimaryColor.PRIMARY},
+                            style?.rightButtonTextSize ? { fontSize: style.rightButtonTextSize } : null,
+                            style?.rightButtonTextColor ? { color: style.rightButtonTextColor } : null,
+                        ]}
+                    >
+                        {rightButtonText}
+                    </Text>
+                </TouchableOpacity>
+            </View>
+        );
 };
 
 const styles = StyleSheet.create({

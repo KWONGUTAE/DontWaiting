@@ -13,20 +13,15 @@ import { markIntroPassed } from '../../storages/asyncStorage';
 
 function IntroScreen3() {
   const navigation = useNavigation<RootStackNavigationProp>();
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressStart = () => {
     navigation.navigate('SignTab', {screen: 'SignIn'});
   };
+
   return (
     <SafeAreaView style={SafeAreaViewStyles.container}>
       <TopButtons
         back={true}
         right={false}
-        onPress={{
-          back: onPressBack,
-        }}
       />
       <View style={IntroStyles.block}>
         <View style={IntroStyles.textView}>

@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { MainTabParamList } from '../../navigations/types';
 import { SafeAreaHeaderView } from '../../components/Headers/SafeAreaHeaderView';
 import { useNavigation } from '@react-navigation/native';
 import { PostSummary } from '../../type/PostType';
-import { ActivityIndicator, Dimensions, FlatList, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { SearchButton } from '../../components/Headers/SearchButton';
 import { PrimaryColor } from '../../../Styles/Colors/Primary';
+import { screenWidth } from '../../values/ScreenHeightWidth';
 
 
 type PostsProps = NativeStackScreenProps<MainTabParamList, 'Posts'>;
 
-const screenWidth = Dimensions.get('window').width;
 
 function PostsScreen({}: PostsProps) {
   const navigation = useNavigation<RootStackNavigationProp>();

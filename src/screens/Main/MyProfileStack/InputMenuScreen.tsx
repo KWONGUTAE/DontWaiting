@@ -23,9 +23,6 @@ export default function InputMenuScreen({}: InputMenuProps) {
 
   const scrollViewRef = useRef<ScrollView>(null);
 
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressNext = () => {
     navigation.replace('InputMenu', { state : {} });
   };
@@ -71,7 +68,6 @@ export default function InputMenuScreen({}: InputMenuProps) {
           rightButtonTextColor: isFormComplete() ? PrimaryColor.PRIMARY : Gray.GRAY3
         }}
         onPress={{
-          back: onPressBack,
           right: () => {
             if (!isFormComplete()) {
               return;

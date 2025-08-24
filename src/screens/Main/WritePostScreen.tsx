@@ -30,9 +30,6 @@ function WritePostScreen({ route }: WritePostProps) {
 
   const scrollViewRef = useRef<ScrollView>(null);
 
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressNext = () => {
     navigation.replace('Posts');
   };
@@ -66,7 +63,6 @@ function WritePostScreen({ route }: WritePostProps) {
           rightButtonTextColor: isFormComplete() ? PrimaryColor.PRIMARY : Gray.GRAY3,
         }}
         onPress={{
-          back: onPressBack,
           right: () => {
             if (!isFormComplete()) {
               return;

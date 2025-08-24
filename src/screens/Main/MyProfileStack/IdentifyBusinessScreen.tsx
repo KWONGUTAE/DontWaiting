@@ -103,9 +103,6 @@ function IdentifyBusinessScreen({}: IdentifyBusinessProps) {
     ]);
   };
 
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressNext = () => {
     navigation.navigate('InputInformationOfShop');
   };
@@ -118,7 +115,6 @@ function IdentifyBusinessScreen({}: IdentifyBusinessProps) {
         right={true}
         rightButtonText="다음" // 텍스트 및 검사 완료 되어야지만 넘어갈 수 있도록 수정해야 함.
         onPress={{
-          back: onPressBack,
           right: onPressNext,
         }}
       />

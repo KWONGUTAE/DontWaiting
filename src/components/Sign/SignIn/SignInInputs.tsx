@@ -1,5 +1,4 @@
-/* eslint-disable react-native/no-inline-styles */
-import React, { Dispatch, SetStateAction, useReducer, useRef, useState } from 'react';
+import React, { Dispatch, SetStateAction, useReducer, useRef } from 'react';
 import { TextInput, View, Alert } from 'react-native';
 import { PrimaryColor } from '../../../../Styles/Colors/Primary';
 import { MainButton } from '../../Buttons/MainButton';
@@ -42,8 +41,8 @@ export function SignInInputs({setLoginModalVisible}: props) {
 
     const onLoginFail = (result: object) => {
       setLoginModalVisible(false);
-      Alert.alert("로그인 실패");
-    }
+      Alert.alert('로그인 실패');
+    };
 
     setLoginModalVisible(true);
     doRequest('POST', '/session/login/', null, {

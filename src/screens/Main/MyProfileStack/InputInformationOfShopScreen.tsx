@@ -46,9 +46,6 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
     }
   }, [activeModal]);
 
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressNext = () => {
     navigation.navigate('InputMenu', {state : {}});
   };
@@ -198,7 +195,6 @@ function InputInformationOfShopScreen({}: InputInformationOfShopProps) {
           rightButtonTextColor: isFormComplete() ? PrimaryColor.PRIMARY : Gray.GRAY3,
         }}
         onPress={{
-          back: onPressBack,
           right: () => {
             if (!isFormComplete()) {
               return;

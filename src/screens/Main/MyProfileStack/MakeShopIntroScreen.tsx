@@ -18,10 +18,6 @@ type MakeShopIntroProps = NativeStackScreenProps<MyProfileStackParamList, 'MakeS
 
 function MakeShopIntroScreen({}: MakeShopIntroProps) {
   const navigation = useNavigation<MakeShopIntroNavigationProps>();
-
-  const onPressBack = () => {
-    navigation.goBack();
-  };
   const onPressNext = () => {
     navigation.navigate('IdentifyBusiness');
   };
@@ -32,7 +28,6 @@ function MakeShopIntroScreen({}: MakeShopIntroProps) {
         right={true}
         rightButtonText="다음"
         onPress={{
-          back: onPressBack,
           right: onPressNext,
         }}
       />
