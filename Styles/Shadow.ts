@@ -10,7 +10,7 @@ export const ShadowStyle = StyleSheet.create({
     shadowRadius: 3.84,
 
     // Android
-    elevation: 3,
+    elevation: 5,
   },
 });
 
