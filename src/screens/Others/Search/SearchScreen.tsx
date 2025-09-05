@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../navigations/types';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,62 +8,57 @@ import { SearchButton } from '../../../components/Headers/SearchButton';
 import { TopButtons } from '../../../components/Buttons/TopButtons';
 import { Gray, PrimaryColor } from '../../../../Styles/Colors/Primary';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { ScrollView } from 'react-native-gesture-handler';
 import { IconButton } from '../../../components/Buttons/IconButton';
 import { paddingStyle } from '../../../../Styles/padding';
+import { Modalize } from 'react-native-modalize';
+import { screenHeight } from '../../../values/ScreenHeightWidth';
+import { SearchInput } from '../../../components/Inputs/SearchInput';
+import { RecentSearchList } from '../../../components/RenderList/RecentSearchList';
+import { SearchRankingLists } from '../../../components/RenderList/SearchRankingLists';
+import { Calendar } from 'react-native-calendars';
 import { TextButton } from '../../../components/Buttons/TextButton';
+import { MainButton } from '../../../components/Buttons/MainButton';
 
 type SearchScreenRouteProp = RouteProp<RootStackParamList, 'Search'>;
 
-function SearchScreen() {
+function SearchScreen({}) {
   const {params} = useRoute<SearchScreenRouteProp>();
   const [recentSearchList, setRecentResearchList] = useState([{}]);
   const [searchRanking, setSearchRanking] = useState(['']);
   const [members, setMembers] = useState(2);
 
-  const dummyData = [
-    {
-      id: 1,
-      keyword: '햄버거',
-      date: '8.29 금',
-      members: 2,
-    },
-    {
-      id: 2,
-      keyword: '떡볶이',
-      date: '8.28 목',
-      members: 2,
-    },
-    {
-      id: 3,
-      keyword: '경북대 맛집',
-      date: '9.8 금',
-      members: 2,
-    },
-    {
-      id: 4,
-      keyword: '대구 수성구',
-      date: '8.29 금',
-      members: 2,
-    },
-    {
-      id: 5,
-      keyword: '서울 피자',
-      date: '8.29 금',
-      members: 2,
-    },
-  ];
-  const dummySearchRanking = [
-    '햄버거', '떡볶이', '경북대 맛집', '대구 수성구', '서울 피자', '피자', '수성구', '경북대', '대구', '서울',
-  ];
+  const SearchModalRef = useRef<Modalize>(null);
+  const dateModalRef = useRef<Modalize>(null);
+  const membersModalRef = useRef<Modalize>(null);
 
-
-  const onModalSearch = () => {
-
+  const openSearchModal = () => {
+    SearchModalRef.current?.open();
+  };
+  const closeSearchModal = () => {
+    SearchModalRef.current?.close();
+  };
+  const openDateModal = () => {
+    dateModalRef.current?.open();
+  };
+  const closeDateModal = () => {
+    dateModalRef.current?.open();
+  };
+  const openMembersModal = () => {
+    membersModalRef.current?.open();
   };
 
-  const onModalDateTimeNumOfPeople = () => {
+  const cvtParamDate = (date: Date): string => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  /**
+   * 선택한 날짜를 State에 저장합니다.
+   */
+  const onChange = (selectedDate) => {
 
   };
 
@@ -79,12 +74,97 @@ function SearchScreen() {
           rightButtonTextColor: PrimaryColor.WHITE,
         }}
       />
+      <Modalize
+        ref={SearchModalRef}
+        snapPoint={screenHeight - 30}
+        adjustToContentHeight={false}
+        scrollViewProps={{
+          showsHorizontalScrollIndicator: false,
+        }}
+        modalStyle={styles.modalStyle}
+      >
+        <IconButton
+          block={false}
+          iconSize={30}
+          IconName="window-close"
+          style={{paddingBottom: 15}}
+          onPress={closeSearchModal}/>
+        <SearchInput />
+        <RecentSearchList />
+        <SearchRankingLists />
+        <View style={paddingStyle.padding32} />
+      </Modalize>
+      <Modalize
+        ref={dateModalRef}
+        snapPoint={screenHeight - 30}
+        adjustToContentHeight={false}
+        scrollViewProps={{
+          showsHorizontalScrollIndicator: false,
+        }}
+        modalStyle={styles.modalStyle}
+      >
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <IconButton
+          block={false}
+          iconSize={30}
+          IconName="window-close"
+          style={{paddingBottom: 15}}
+          onPress={closeDateModal} />
+          <Text style={{fontSize: 16, fontWeight: 'bold'}}>날짜 및 인원 선택</Text>
+          <IconButton
+          block={false}
+          iconSize={30}
+          IconName="window-close"
+          style={{paddingBottom: 15}}
+          color={Gray.GRAY2}
+          />
+        </View>
+        <View style={{backgroundColor: PrimaryColor.WHITE, borderTopRightRadius: 15, borderTopLeftRadius: 15, justifyContent: 'center', borderBottomWidth: 1, borderColor: Gray.GRAY3 }}>
+          <Text style={{padding: 16}}>SelectedDate</Text>
+        </View>
+        <Calendar
+            firstDay={1}
+            monthFormat={'yyyy년 MM월'}
+            current={cvtParamDate(new Date())}
+            maxDate={cvtParamDate(new Date())}      // 내일은 선택하지 못하도록 구성
+            onDayPress={(day) => onChange(day)}
+            theme={{
+              backgroundColor: '#ffffff',
+              calendarBackground: '#ffffff',
+              selectedDayTextColor: '#6491ff',
+              selectedDayBackgroundColor: '#eef6ff',
+              todayTextColor: '#ffffff',
+              todayBackgroundColor: '#6491ff',
+              dayTextColor: '#616d82',
+              textDisabledColor: '#d9e1e8',
+              arrowColor: 'orange',
+              textDayFontFamily: 'monospace',
+              textMonthFontFamily: 'monospace',
+              textDayHeaderFontFamily: 'monospace',
+              textDayFontWeight: '300',
+              textMonthFontWeight: 'bold',
+            }}
+          />
+        <View style={{padding: 16, flex: 1, flexDirection: 'row', backgroundColor: PrimaryColor.WHITE, borderBottomRightRadius: 15, borderBottomLeftRadius: 15, justifyContent: 'center', borderTopWidth: 1, borderColor: Gray.GRAY3 }}>
+          <TextButton title="초기화" style={{marginRight: 16, marginLeft: 16}} />
+          <MainButton
+            title="선택 완료"
+            style={{
+              borderRadius: 10,
+              height: 45,
+            }}
+            textStyle={{
+              titleSize: 15,
+            }}/>
+        </View>
+        <View style={paddingStyle.padding32} />
+      </Modalize>
       <View style={styles.container}>
-        <SearchButton fixedPaddingVertical={15} onPress={() => onModalSearch()}/>
+        <SearchButton fixedPaddingVertical={15} onPress={openSearchModal}/>
         <View style={styles.dp_container}>
           <TouchableOpacity
             style={[styles.person_button, styles.date_time_button]}
-            onPress={onModalDateTimeNumOfPeople}
+            onPress={openDateModal}
           >
             <MaterialIcons name="calendar-today" size={20} style={styles.icon_style}/>
             <Text style={styles.dp_text}>
@@ -93,7 +173,7 @@ function SearchScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.person_button}
-            onPress={onModalDateTimeNumOfPeople}
+            onPress={openMembersModal}
           >
             <MaterialIcons name="person" size={25} style={styles.icon_style}/>
             <Text style={styles.dp_text}>
@@ -127,41 +207,10 @@ function SearchScreen() {
         </ScrollView>
       </View>
       <ScrollView style={styles.VerticalScrollContainer}>
-          <View style={styles.listContainer}>
-            <View style={styles.recentSearchListHeader}>
-              <Text style={styles.recentSearchListTitle}>최근 검색 기록</Text>
-              <TextButton title="전체삭제" textStyle={{titleColor: Gray.GRAY5}} />
-            </View>
-            {dummyData.map((item) => (
-              <View style={styles.recentSearchContainer}>
-                <MaterialCommunityIcons name="clock-outline" size={20} style={styles.clock_style}/>
-                <View style={styles.recentSearchRightContainer}>
-                  <View>
-                    <Text style={styles.recentSearchKeyword}>{item.keyword}</Text>
-                    <Text style={styles.recentSearchMembers}>{item.date}, {item.members}명</Text>
-                  </View>
-                  <IconButton block={false} IconName="window-close" color={Gray.GRAY4} />
-                </View>
-              </View>
-            ))}
-          </View>
-          <View style={styles.listContainer}>
-            <Text style={styles.rankingTitle}>돈웨이팅 검색 순위</Text>
-            {dummySearchRanking.map((item, index) => (
-              <View style={styles.rankingContainer}>
-                <Text
-                  style={styles.rankingNumber}>
-                  {index + 1}
-                </Text>
-                <Text
-                  style={styles.rankingKeyword}>
-                  {item}
-                </Text>
-              </View>
-            ))}
-          </View>
-          <View style={paddingStyle.padding32} />
-        </ScrollView>
+        <RecentSearchList />
+        <SearchRankingLists />
+        <View style={paddingStyle.padding32} />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -202,58 +251,9 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
   },
-  listContainer: {
-    marginTop: 32,
-  },
-  recentSearchListHeader: {
-    marginBottom: 8,
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-  },
-  recentSearchListTitle: {
-    fontWeight: 'bold',
-    fontSize: 18,
-  },
-  recentSearchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  recentSearchRightContainer: {
-    borderColor: Gray.GRAY3,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    justifyContent:
-    'space-between',
-    flex: 1,
-    alignItems:'center',
-    borderBottomWidth: 1,
-  },
-  recentSearchKeyword: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  recentSearchMembers: {
-    color: Gray.GRAY5,
-  },
-  rankingTitle: {
-    fontWeight: 'bold',
-    fontSize: 18,
-    marginBottom: 8,
-  },
-  rankingContainer: {
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  rankingNumber: {
-    fontSize: 17,
-    fontWeight: '600',
-    width: 30,
-  },
-  rankingKeyword: {
-    fontSize: 16,
-    transform: [{translateY: -1}],
+  modalStyle: {
+    padding: 16,
+    backgroundColor: Gray.GRAY2,
   },
 });
 
