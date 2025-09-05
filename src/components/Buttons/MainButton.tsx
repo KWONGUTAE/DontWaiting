@@ -13,6 +13,8 @@ interface props {
       marginTop?: number;
       borderWidth?: number;
       borderColor?: string;
+      borderRadius?: number;
+      height?: number;
     };
     textStyle?: {
       titleSize?: number;
@@ -34,14 +36,16 @@ export const MainButton = ({ title, style, textStyle, icon, onPress }: props) =>
         styles.block,
         style?.borderColor ? { borderColor: style.borderColor } : null,
         style?.borderWidth ? { borderWidth: style.borderWidth } : null,
+        style?.borderRadius ? { borderRadius: style.borderRadius } : null,
         style?.backgroundColor ? { backgroundColor: style.backgroundColor } : null,
         style?.marginTop ? { marginTop: style.marginTop } : null,
         style?.marginBottom ? { marginBottom: style.marginBottom } : null,
+        style?.height ? { height: style.height } : null,
       ]}
       onPress={onPress}
     >
       {icon &&
-        <MaterialIcons name={icon.name} size={icon.size} color={icon.color}/>
+        <MaterialIcons name={icon.name} size={icon.size} color={icon.color} />
       }
       <Text
         style={[
@@ -59,13 +63,12 @@ export const MainButton = ({ title, style, textStyle, icon, onPress }: props) =>
 
 const styles = StyleSheet.create({
   block: {
+    flex: 1,
     height: 55,
-    width: '100%',
     borderRadius: 20,
     backgroundColor: PrimaryColor.PRIMARY,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
   },
   title: {
     fontSize: 18,

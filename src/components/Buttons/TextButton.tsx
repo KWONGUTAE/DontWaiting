@@ -9,6 +9,8 @@ interface props {
   style?: {
     marginBottom?: number;
     marginTop?: number;
+    marginRight?: number;
+    marginLeft?: number;
   };
   textStyle?: {
     titleSize?: number;
@@ -25,6 +27,8 @@ export const TextButton = ({ title, style, textStyle, onPress }: props) => {
           styles.block,
           style?.marginTop ? { marginTop: style.marginTop } : null,
           style?.marginBottom ? { marginBottom: style.marginBottom } : null,
+          style?.marginRight ? { marginBottom: style.marginRight } : null,
+          style?.marginLeft ? { marginBottom: style.marginLeft } : null,
         ]}
         onPress={onPress}
       >
